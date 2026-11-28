@@ -55,7 +55,9 @@
 
         $reportId = addReport($reportType, $userID, $dateCreated);
         if ($reportId !== false) {
-            header('Location: createReports.php?generated=1');
+            //header('Location: createReports.php?generated=1');
+            //var_dump($_POST);
+            generateReportPDF($reportType, "Debug Name", $_POST);
             die();
         }
         // Saving failed, so the report is shown again below with what the user typed
@@ -542,6 +544,7 @@
                     <?php foreach ($inventoryReportRows as $index => $row): ?>
                     <tr>
                         <td><?= htmlspecialchars($row['category']) ?></td>
+                        <input type="hidden" name="rows[<?= $index ?>][category]" value="<?= htmlspecialchars($row['category']) ?>">
                         <?php foreach (['location' => 'Location', 'container' => 'Container', 'status' => 'Status', 'weight' => 'Weight'] as $field => $label): ?>
                         <td>
                             <input type="text" name="rows[<?= $index ?>][<?= $field ?>]" class="report-input" placeholder="--"
