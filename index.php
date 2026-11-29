@@ -7,22 +7,24 @@
     session_start();
 
     date_default_timezone_set("America/New_York");
-    
-    if (!isset($_SESSION['access_level']) || $_SESSION['access_level'] < 1) {
-        if (isset($_SESSION['change-password'])) {
-            header('Location: changePassword.php');
-        } else {
-            header('Location: login.php');
-        }
-        die();
+
+    require_once('permissions.php');
+
+    if (isset($_SESSION['change-password'])) {
+        header('Location: changePassword.php');
+        exit;
     }
-        
-    include_once('database/dbPersons.php');
-    include_once('domain/Person.php');
-    // Get date?
-    if (isset($_SESSION['_id'])) {
-        $person = retrieve_person($_SESSION['_id']);
-    }
+
+    requireLogin();
+
+    require_once('database/dbPersons.php');
+    require_once('domain/Person.php');
+
+    $loggedIn = isLoggedIn();
+    $accessLevel = getUserRole();
+    $userID = $_SESSION['_id'];
+
+    $person = retrieve_person($userID);
     $notRoot = $person->get_id() != 'vmsroot';
 ?>
 
@@ -534,8 +536,8 @@
 <!-- all users can see the header -->
 <?php require 'header.php';?>
 
-<!-- ONLY SUPER ADMIN AND ADMIN(S) WILL SEE THIS -->
-<?php if ($_SESSION['access_level'] >= 2): ?>
+<!-- ONLY ADMINS CAN SEE THIS -->
+<?php if (getUserRole() === ROLE_ADMIN): ?>
 <body>
 
     <!-- Dummy content to enable scrolling -->
@@ -579,15 +581,16 @@
         <div class="large-text-sub" style="color:white;">Add User</div>
         <div class="graph-text" style="color:white;">Add user and set permissions.</div>
     </div>
+    
     <div class="content-box-test" onclick="window.location.href='viewItemCategories.php'" style="background-color: #207BC1; border-radius: 12px; padding: 20px; color: white;">
         <div class="icon-overlay">
             <img style="border-radius: 5px;" src="images/list-solid.svg" alt="Categories Icon">
         </div>
-
+    
         <div class="large-text-sub" style="color:white;">Manage Item Categories</div>
         <div class="graph-text" style="color:white;">Add, edit, and delete item categories.</div>
     </div>
-            </div>
+</div>
 <!--
         <div class="nav-buttons">
             <button class="nav-button" onclick="window.location.href='personSearch.php'">
@@ -841,20 +844,26 @@
     </div>
 
      <!-- Create Reports -->
-     <div class="content-box-test" onclick="window.location.href='createReports.php'" style="background-color: #207BC1; border-radius: 12px; padding: 20px; color: white;">
-        <div class="icon-overlay">
-            <img style="border-radius: 5px;" src="images/create-report.svg" alt="Report Icon">
+     <?php if (hasPermission('create_reports')): ?>
+        <div class="content-box-test" onclick="window.location.href='createReports.php'" style="background-color: #207BC1; border-radius: 12px; padding: 20px; color: white;">
+            <div class="icon-overlay">
+                <img style="border-radius: 5px;" src="images/create-report.svg" alt="Report Icon">
+            </div>
+            <div class="large-text-sub" style="color:white;">Create Reports</div>
+            <div class="graph-text" style="color:white;">Create reports of various types.</div>
         </div>
-        <div class="large-text-sub" style="color:white;">Create Reports</div>
-        <div class="graph-text" style="color:white;">Create reports of various types.</div>
-    </div>
-    <div class="content-box-test" onclick="window.location.href='viewHistory.php'" style="background-color: #207BC1; border-radius: 12px; padding: 20px; color: white;">
-        <div class="icon-overlay">
-            <img style="border-radius: 5px;" src="images/create-report.svg" alt="Report Icon">
+    <?php endif; ?>
+
+    <!-- Sorted History -->
+    <?php if (hasPermission('view_history')): ?>
+        <div class="content-box-test" onclick="window.location.href='viewHistory.php'" style="background-color: #207BC1; border-radius: 12px; padding: 20px; color: white;">
+            <div class="icon-overlay">
+                <img style="border-radius: 5px;" src="images/create-report.svg" alt="Report Icon">
+            </div>
+                <div class="large-text-sub" style="color:white;">View Inventory History</div>
+                <div class="graph-text" style="color:white;">View an log of all changes to inventory.</div>
         </div>
-        <div class="large-text-sub" style="color:white;">View Inventory History</div>
-        <div class="graph-text" style="color:white;">View an log of all changes to inventory.</div>
-    </div>
+    <?php endif; ?>
 
     <!-- Weekly Inventory Report
     <div class="content-box-test" onclick="window.location.href='viewWeeklyReport.php'" style="background-color: #4d98f3; border-radius: 12px; padding: 20px; color: white;">

@@ -1,125 +1,141 @@
 <?php
     session_cache_expire(30);
     session_start();
-    ini_set("display_errors",1);
+
+    ini_set("display_errors", 1);
     error_reporting(E_ALL);
-    $loggedIn = false;
-    $accessLevel = 0;
-    $userID = null;
-    if (isset($_SESSION['_id'])) {
-        $loggedIn = true;
-        // 0 = not logged in, 1 = standard user, 2 = manager (Admin), 3 super admin (TBI)
-        $accessLevel = $_SESSION['access_level'];
-        $userID = $_SESSION['_id'];
-        $personId = $_SESSION['_personId'];
-    }
 
-    // Was an ID supplied?
-    if ($_SERVER["REQUEST_METHOD"] == "GET" && !isset($_GET['id'])) {
-        header('Location: index.php');
-        die();
-    } 
+    // Get the logged-in user's information
+    $loggedIn = isset($_SESSION['_id']);
+    $accessLevel = (int)($_SESSION['access_level'] ?? 0);
+    $userID = $_SESSION['_id'] ?? null;
+    $personId = $_SESSION['_personId'] ?? null;
 
-    // Is user authorized to view this page?
-    if ($accessLevel < 2) {
+    // Only Admins can access this page
+    if (!$loggedIn || $accessLevel < 3) {
         header('Location: index.php');
         die();
     }
-    
+
+    // Make sure a user ID was supplied
+    if (!isset($_GET['id'])) {
+        header('Location: viewAuditUsers.php');
+        die();
+    }
+
     require_once('include/input-validation.php');
     require_once('database/dbPersons.php');
 
-    // Does the person exist?
+    // Find the user being modified
     $thePerson = retrieve_person_by_personId($_GET['id']);
+
     if (!$thePerson) {
         echo "That user does not exist";
         die();
     }
-    
-    // Is user authorized to view this page?
-    if ($accessLevel < 2) {
-        header('Location: index.php');
-        die();
-    }    
 
-    /* 
-    * _POST is empty when the page is first loaded.
-    *  Submitting the form on this page reloads the page with data in _POST
-    *  if _POST is not empty, process data from form
-    */
     $submit_success = false;
     $errors = [];
+
+    // Process submitted form information
     if (!empty($_POST)) {
-        if(isset($_POST["cancel_button"])){
+
+        if (isset($_POST["cancel_button"])) {
             header('Location: viewAuditUsers.php');
             die();
         }
-        else if(isset($_POST["deactivate_button"])){
-            if($thePerson->get_Id() == $userID){
-                $errors[] = "Unable to Deactivate your own account while in use";
+
+        else if (isset($_POST["deactivate_button"])) {
+
+            if ($thePerson->get_Id() == $userID) {
+                $errors[] = "Unable to deactivate your own account while in use";
             }
-            else{
+            else {
                 deactivate_person($thePerson->get_personId());
                 header('Location: viewAuditUsers.php');
                 die();
             }
-            
         }
-        else if(isset($_POST["activate_button"])){
+
+        else if (isset($_POST["activate_button"])) {
             activate_person($thePerson->get_personId());
             header('Location: viewAuditUsers.php');
             die();
         }
-        else if(isset($_POST["delete_button"])){
-            if($thePerson->get_Id() == $userID){
-                $errors[] = "Unable to Delete your own account while in use";
+
+        else if (isset($_POST["delete_button"])) {
+
+            if ($thePerson->get_Id() == $userID) {
+                $errors[] = "Unable to delete your own account while in use";
             }
-            else{
+            else {
                 delete_person($thePerson->get_personId());
                 header('Location: viewAuditUsers.php');
                 die();
             }
-            
         }
-        else if(isset($_POST["save_button"])){
+
+        else if (isset($_POST["save_button"])) {
+
             $id = $_POST["id"];
             $first_name = $_POST["fname"];
             $last_name = $_POST["lname"];
             $email = $_POST["email"];
-            if(isset($_POST["role"])){
+
+            // Get the submitted role, or keep the current role
+            if (isset($_POST["role"])) {
                 $type = $_POST["role"];
             }
-            else{
+            else {
                 $type = $thePerson->get_type();
             }
-            if($thePerson->get_id() != $id && retrieve_person($_POST["id"])){
+
+            // Check whether the username is already being used
+            if ($thePerson->get_id() != $id && retrieve_person($id)) {
                 $errors[] = "Username already exists";
             }
-            if(!validateEmail($email) && !empty($email)){
+
+            // Validate email
+            if (!validateEmail($email) && !empty($email)) {
                 $errors[] = "Invalid email";
             }
-            if($accessLevel < 3 && $type == "Superadmin"){
-                $errors[] = "Unable to change role";
+
+            // Only allow the three roles used by the project
+            $allowedRoles = ["Team Member", "Food Scheduler", "Admin"];
+
+            if (!in_array($type, $allowedRoles, true)) {
+                $errors[] = "Invalid user role";
             }
-            if(empty($errors)){
-                if(update_person_by_personId($thePerson->get_personId(), $id, $first_name, $last_name, $email, $type)){
-                    if($thePerson->get_personId() == $personId){
+
+            // Save changes if there are no errors
+            if (empty($errors)) {
+
+                if (update_person_by_personId(
+                    $thePerson->get_personId(),
+                    $id,
+                    $first_name,
+                    $last_name,
+                    $email,
+                    $type
+                )) {
+
+                    // Update session information if editing your own account
+                    if ($thePerson->get_personId() == $personId) {
                         $_SESSION['_id'] = $id;
                         $_SESSION['f_name'] = $first_name;
-                        $_SESSION['l_name'] = $last_name;  
+                        $_SESSION['l_name'] = $last_name;
                     }
+
                     header('Location: viewAuditUsers.php');
                     die();
                 }
-                else{
+                else {
                     $errors[] = "Unable to update information";
                 }
             }
-            
         }
     }
 ?>
-    
 <!DOCTYPE html>
 <html>
 <head>
@@ -468,17 +484,24 @@
                                 </tr>
                                 <tr>
                                     <td class="modify-table-label"><label class="updateInv-label" for="role">Role: </label></td>
-                                    <td class="modify-table-input"><select name="role" class="modify-role-select" id="role" 
-                                            <?php if ($thePerson->get_personId() == $personId) echo("disabled");?>>
-                                            <?php if ($accessLevel >= 3):?> 
-                                                <option value="Superadmin">Superadmin</option>
-                                            <?php endif;?>
+                                    <td class="modify-table-input"><select name="role" class="modify-role-select" id="role"
+                                            <?php if ($thePerson->get_personId() == $personId) echo("disabled"); ?>>
+
+                                            <option value="Team Member"
+                                                <?php if ($thePerson->get_type() == "Team Member") echo("selected"); ?>>
+                                                Team Member
+                                            </option>
+
+                                            <option value="Food Scheduler"
+                                                <?php if ($thePerson->get_type() == "Food Scheduler") echo("selected"); ?>>
+                                                Food Scheduler
+                                            </option>
+
                                             <option value="Admin"
-                                                <?php if ($thePerson->get_type() == "Admin") echo("selected");?>
-                                                >Admin</option>
-                                            <option value="Inventory_counter" 
-                                                <?php if ($thePerson->get_type() == "Inventory_counter") echo("selected");?>
-                                                >Inventory_counter</option>
+                                                <?php if ($thePerson->get_type() == "Admin") echo("selected"); ?>>
+                                                Admin
+                                            </option>
+
                                         </select>
                                     </td>
                                 </tr>
@@ -525,7 +548,7 @@
                             }
                         ?>
                         <hr>
-                        <button name="delete_button" name="delete_button" class="modify-delete-btn" 
+                        <button name="delete_button" class="modify-delete-btn" 
                             onclick="return confirm('Are you sure you want to\nDELETE USER: <?php echo $thePerson->get_id();?>?')"
                             formnovalidate>Delete User
                         </button>
@@ -535,7 +558,5 @@
 
         </div>
     </main>
-    
-
 </body>
 </html>
