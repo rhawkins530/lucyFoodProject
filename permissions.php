@@ -1,8 +1,5 @@
-
 <?php
 /**
- * Permission system for the St. Lucy Food Project.
- *
  * Roles:
  * Admin          = 3
  * Team Member    = 2

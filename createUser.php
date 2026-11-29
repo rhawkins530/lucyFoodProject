@@ -1,4 +1,3 @@
-
 <?php
     session_cache_expire(30);
     session_start();
@@ -6,12 +5,6 @@
     error_reporting(E_ALL);
 
     $accessLevel = $_SESSION['access_level'] ?? 0;
-
-    // Is user authorized to view this page?
-    if ($accessLevel < 2) {
-        header('Location: index.php');
-        die();
-    }
 
     require_once('include/input-validation.php');
     require_once('database/dbPersons.php');
@@ -32,7 +25,6 @@
             $type = $_POST["role"] ?? '';
             $password = $_POST["password"];
 
-            // Only allow the current role names.
             $validRoles = [
                 'food_scheduler',
                 'team_member',
@@ -43,21 +35,25 @@
                 $errors[] = "Invalid role selected";
             }
 
-            // Only Admins can create another Admin.
             if ($accessLevel < 3 && $type == "admin") {
                 $errors[] = "Unable to create an Admin";
             }
 
-            if (retrieve_person($_POST["id"])) {
+            if (retrieve_person($id)) {
                 $errors[] = "Username already exists";
             }
 
-            if (retrieve_person_by_email($_POST["email"])) {
+            if (retrieve_person_by_email($email)) {
                 $errors[] = "Email already exists";
             }
 
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $errors[] = "Invalid email";
+            }
+
+            // Check password requirements.
+            if (!isSecurePassword($password)) {
+                $errors[] = "Password must contain at least 8 characters, one uppercase letter, one lowercase letter, and one number.";
             }
 
             if (empty($errors)) {
@@ -391,15 +387,13 @@
 
     <main>
         <div class="report-container">
-            <?php
-                if (!empty($errors)):
-            ?>
+            <?php if (!empty($errors)): ?>
                 <ul>
                     <?php foreach ($errors as $error): ?>
                         <li>
                             <?php
                                 echo "<h4 style=\"color:red;\"><i>Error: "
-                                    . $error
+                                    . htmlspecialchars($error)
                                     . "</i></h4>";
                             ?>
                         </li>
@@ -421,6 +415,7 @@
                                 type="text"
                                 class="updateInv-qty"
                                 name="id"
+                                id="id"
                                 required
                             >
                         </div>
@@ -433,6 +428,7 @@
                                 type="text"
                                 class="updateInv-qty"
                                 name="fname"
+                                id="fname"
                                 required
                             >
                         </div>
@@ -445,6 +441,7 @@
                                 type="text"
                                 class="updateInv-qty"
                                 name="lname"
+                                id="lname"
                                 required
                             >
                         </div>
@@ -454,9 +451,10 @@
                                 Email:
                             </label>
                             <input
-                                type="text"
+                                type="email"
                                 class="updateInv-qty"
                                 name="email"
+                                id="email"
                                 required
                             >
                         </div>
@@ -468,6 +466,7 @@
 
                             <select
                                 name="role"
+                                id="role"
                                 class="modify-role-select"
                                 required
                             >
@@ -495,9 +494,17 @@
                                 type="password"
                                 class="updateInv-qty"
                                 name="password"
+                                id="password"
+                                minlength="8"
                                 required
                             >
                         </div>
+
+                        <p style="text-align: center;">
+                            Password must contain at least 8 characters,
+                            one uppercase letter, one lowercase letter,
+                            and one number.
+                        </p>
 
                     </div>
 
