@@ -6,10 +6,8 @@ require_once(dirname(__FILE__).'/../vendor/autoload.php');
 use PhpPdf\Builder\PdfDocumentBuilder;
 use PhpPdf\Builder\PdfPageBuilder;
 use PhpPdf\Builder\PdfPageSize;
-use PhpPdf\Content\Matrix;
 use PhpPdf\Content\PdfContentStreamBuilder;
 use PhpPdf\Document\PdfDocumentInfo;
-use PhpPdf\Output\PdfMemoryOutput;
 use PhpPdf\Serialization\PdfDocumentSerializer;
 use PhpPdf\Color\Color;
 use PhpPdf\Font\Type1FontMetrics;
@@ -18,6 +16,7 @@ use PhpPdf\Table\TableCell;
 use PhpPdf\Table\TableRow;
 use PhpPdf\Text\TextBox;
 use PhpPdf\Text\TextAlign;
+use PhpPdf\Output\PdfFileOutput;
 
 /*
     Make the name for a new report, without its id: the date and the report type, e.g.
@@ -186,12 +185,12 @@ function drawDynamicTable(
 function generateReportPDF($reportType, $reportName, $reportData) {
     $document = (new PdfDocumentBuilder())
         ->info((new PdfDocumentInfo())->title($reportName)->author('SLP Website'))
-        ->page(function (PdfPageBuilder $page) use ($reportData, $reportType): void {
+        ->page(function (PdfPageBuilder $page) use ($reportType, $reportData): void {
             $page
                 ->size(...PdfPageSize::LETTER)
                 ->useType1Font('F1', 'Helvetica')
                 ->useType1Font('F2', 'Helvetica-Bold')
-                ->content(function (PdfContentStreamBuilder $s) use ($reportData, $reportType): void {
+                ->content(function (PdfContentStreamBuilder $s) use ($reportType, $reportData): void {
                     $box = TextBox::create(
                         text:       "CCDA St. Lucy Food (SLP) Project " . $reportType,
                         metrics:    Type1FontMetrics::helveticaBold(),
@@ -201,26 +200,55 @@ function generateReportPDF($reportType, $reportName, $reportData) {
                         align:      TextAlign::Center,
                     );
                     $s->drawTextBox($box, fontName: 'F2', x: 72, y: 720);
+                    $yAfter = 720 - $box->getHeight();
+
+                    if (array_key_exists('from-date', $reportData) && array_key_exists('to-date', $reportData)) {
+                        
+                        $box = TextBox::create(
+                            text:       "From: " . $reportData['from-date'] . " To: " . $reportData['to-date'],
+                            metrics:    Type1FontMetrics::helvetica(),
+                            fontSize:   10,
+                            maxWidth:   451,
+                            lineHeight: 14,
+                            align:      TextAlign::Center,
+                        );
+                        $s->drawTextBox($box, fontName: 'F1', x: 72, y: $yAfter);
+                        $yAfter -= $box->getHeight();
+                    }
 
                     $tableBottom = drawDynamicTable(
                         $s,
                         $reportData['rows'],
-                        72,     // X coordinate
-                        650,    // Starting Y coordinate (top of table)
-                        468     // Total table width
+                        72,         // X coordinate
+                        $yAfter,    // Starting Y coordinate (top of table)
+                        468         // Total table width
                     );
                 });
         })
         ->build();
 
-    $output = new PdfMemoryOutput();
+    // $output = new PdfMemoryOutput();
+    // (new PdfDocumentSerializer($output))->writeDocument($document);
+
+    // Use forward slashes so the path works on Mac/Linux as well as Windows
+    $path = '/pdfs/'.$reportName.'.pdf';
+
+    $savePath = __DIR__.'/..'.$path;
+    $savePath = realpath($savePath) ?: $savePath; // Resolve the absolute path, or use the original if it fails
+
+    $webRoot = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    $webRoot = str_replace('createReports.php', '', $webRoot);
+    $webPath = $webRoot.$path;
+
+    // Create the pdfs folder if it doesn't exist yet
+    if (!is_dir(dirname($savePath))) {
+        mkdir(dirname($savePath), 0755, true);
+    }
+
+    $output = new PdfFileOutput($savePath);
     (new PdfDocumentSerializer($output))->writeDocument($document);
 
-    // Send to browser
-    header('Content-Type: application/pdf');
-    echo $output->getContent();
-
-    return Null;
+    return $webPath;
 }
 
 /*
@@ -234,7 +262,7 @@ function generateReportPDF($reportType, $reportName, $reportData) {
     Returns:
     - The new report's id if it was saved, false otherwise.
 */
-function addReport($reportType, $creatorId, $dateCreated) {
+function addReport($reportType, $creatorId, $dateCreated, $reportData) {
     $name = generateReportName($reportType, $dateCreated);
 
     $con = connect();
@@ -244,12 +272,15 @@ function addReport($reportType, $creatorId, $dateCreated) {
     $dateCreated = mysqli_real_escape_string($con, $dateCreated);
 
     try {
+        $savePath = generateReportPDF($reportType, $escapedName, $reportData);
+        $savePath = mysqli_real_escape_string($con, $savePath);
+        
         // Save the report and add its id to the name together, so a report is never saved
         // without the id in its name
         $con->begin_transaction();
 
-        $query = "INSERT INTO dbreports (name, report_type, date_created, creator_id)
-                  VALUES ('$escapedName', '$reportType', '$dateCreated', '$creatorId')";
+        $query = "INSERT INTO dbreports (name, report_type, date_created, creator_id, file_path)
+                  VALUES ('$escapedName', '$reportType', '$dateCreated', '$creatorId', '$savePath')";
         if (!mysqli_query($con, $query)) {
             $con->rollback();
             mysqli_close($con);

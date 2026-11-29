@@ -53,11 +53,9 @@
         // When the button was clicked, this is when the report was generated
         $dateCreated = date('Y-m-d H:i:s');
 
-        $reportId = addReport($reportType, $userID, $dateCreated);
+        $reportId = addReport($reportType, $userID, $dateCreated, $_POST);
         if ($reportId !== false) {
-            //header('Location: createReports.php?generated=1');
-            //var_dump($_POST);
-            generateReportPDF($reportType, "Debug Name", $_POST);
+            header('Location: createReports.php?generated=1');
             die();
         }
         // Saving failed, so the report is shown again below with what the user typed

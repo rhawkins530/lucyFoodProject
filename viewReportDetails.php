@@ -17,6 +17,8 @@ if ($report && !empty($report['date_created'])) {
     $timestamp = strtotime($report['date_created']);
     $reportDate = $timestamp ? date('M j, Y', $timestamp) : $report['date_created'];
 }
+
+$pdfPath = $report['file_path'] ?? null;
 ?>
 <!DOCTYPE html>
 <html>
@@ -105,8 +107,16 @@ if ($report && !empty($report['date_created'])) {
                         <strong>Report ID:</strong>
                         <?= (int)$report['id'] ?>
                     </p>
+                    <p class="detail-row">
+                        <strong>Report File:</strong>
+                        <?php if ($pdfPath): ?>
+                            <a href="<?= htmlspecialchars($pdfPath, ENT_QUOTES, 'UTF-8') ?>" target="_blank">Download PDF</a>
+                        <?php else: ?>
+                            <span>PDF file not available.</span>
+                        <?php endif; ?>
+                    </p>
 
-                    <!-- PDF link/report contents can be added here later. -->
+                    <!-- Report contents can be added here later. -->
                 <?php endif; ?>
 
                 <a class="back-link" href="viewReports.php">← Back to Reports</a>
