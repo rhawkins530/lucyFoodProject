@@ -231,9 +231,9 @@ function generateReportPDF($reportType, $reportName, $reportData) {
     // (new PdfDocumentSerializer($output))->writeDocument($document);
 
     // Use forward slashes so the path works on Mac/Linux as well as Windows
-    $path = '/pdfs/'.$reportName.'.pdf';
+    $path = 'pdfs/'.$reportName.'.pdf';
 
-    $savePath = __DIR__.'/..'.$path;
+    $savePath = __DIR__.'/../'.$path;
     $savePath = realpath($savePath) ?: $savePath; // Resolve the absolute path, or use the original if it fails
 
     $webRoot = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
