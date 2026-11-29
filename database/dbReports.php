@@ -16,6 +16,8 @@ use PhpPdf\Font\Type1FontMetrics;
 use PhpPdf\Table\TableBuilder;
 use PhpPdf\Table\TableCell;
 use PhpPdf\Table\TableRow;
+use PhpPdf\Text\TextBox;
+use PhpPdf\Text\TextAlign;
 
 /*
     Make the name for a new report, without its id: the date and the report type, e.g.
@@ -184,12 +186,22 @@ function drawDynamicTable(
 function generateReportPDF($reportType, $reportName, $reportData) {
     $document = (new PdfDocumentBuilder())
         ->info((new PdfDocumentInfo())->title($reportName)->author('SLP Website'))
-        ->page(function (PdfPageBuilder $page) use ($reportData): void {
+        ->page(function (PdfPageBuilder $page) use ($reportData, $reportType): void {
             $page
                 ->size(...PdfPageSize::LETTER)
                 ->useType1Font('F1', 'Helvetica')
                 ->useType1Font('F2', 'Helvetica-Bold')
-                ->content(function (PdfContentStreamBuilder $s) use ($reportData): void {
+                ->content(function (PdfContentStreamBuilder $s) use ($reportData, $reportType): void {
+                    $box = TextBox::create(
+                        text:       "CCDA St. Lucy Food (SLP) Project " . $reportType,
+                        metrics:    Type1FontMetrics::helveticaBold(),
+                        fontSize:   16,
+                        maxWidth:   451,
+                        lineHeight: 22,
+                        align:      TextAlign::Center,
+                    );
+                    $s->drawTextBox($box, fontName: 'F2', x: 72, y: 720);
+
                     $tableBottom = drawDynamicTable(
                         $s,
                         $reportData['rows'],
@@ -197,13 +209,6 @@ function generateReportPDF($reportType, $reportName, $reportData) {
                         650,    // Starting Y coordinate (top of table)
                         468     // Total table width
                     );
-                    /*
-                    $s->beginText()
-                    ->setFont('F1', 24)
-                    ->setTextMatrix(Matrix::translate(72, 720))
-                    ->showText('Hello World')
-                    ->endText();
-                    */
                 });
         })
         ->build();
