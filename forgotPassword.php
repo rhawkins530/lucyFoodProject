@@ -7,7 +7,7 @@ require_once('emailEncryption.php');
 require 'vendor/autoload.php';
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST['email'];
-    $reset = "http://jenniferp231.sg-host.com/changeForgottenPassword.php?email=" . encryptEmail($email);
+    $reset = "http://jenniferp250.sg-host.com/changeForgottenPassword.php?email=" . encryptEmail($email);
     //$reset = "http://localhost/foodpantry/changeForgottenPassword.php?email=" . encryptEmail($email);
     $mail = new PHPMailer(true);
     

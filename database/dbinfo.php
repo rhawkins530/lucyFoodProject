@@ -23,10 +23,10 @@ function connect() {
     $database = "stlucydb";
     $user = "stlucydb";
     $pass = "stlucydb";
-    if ($_SERVER['SERVER_NAME'] == 'jenniferp231.sg-host.com') {
-        $user = 'u5d0cfthf4cep';
-        $database = 'dbevnlo0ng2zde';
-        $pass = 'iy7yv19huajx';
+    if ($_SERVER['SERVER_NAME'] == 'jenniferp250.sg-host.com') {
+        $user = 'usjdyxo8td5vp';
+        $database = 'dbhm5jn5ozpazr';
+        $pass = 'pjccdh8wpgf1';
     } 
  
  
