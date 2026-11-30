@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 23, 2026 at 09:02 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.4.27
+-- Generation Time: Nov 30, 2026 at 06:06 AM
+-- Server version: 10.11.19-MariaDB
+-- PHP Version: 8.5.13
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -1703,7 +1703,9 @@ CREATE TABLE `dbfoodorder` (
 --
 
 INSERT INTO `dbfoodorder` (`id`, `requestor_person_id`, `approver_person_id`, `order_status`, `submission_date`, `approval_date`, `fulfillment_date`, `pdf_submission_date`, `pantry_name`, `pantry_address`, `point_of_contact`, `poc_ph_number`, `secondary_poc`, `secondary_poc_ph_num`, `requested_delivery_date`, `requested_delivery_time`, `special_instructions`, `non_pd_slp_box_wt`, `non_pd_produce_wt`, `non_pd_meat_wt`, `non_pd_bakery`, `non_pd_dairy`, `non_pd_other`, `pd_meat_wt`, `pd_dairy_wt`, `pd_deli_wt`, `pd_bakery_wt`, `pd_produce_wt`, `pd_non_perish_wt`, `pd_prep_deli_wt`) VALUES
-(2, 1, NULL, 'approved', '2026-10-29 16:52:28', NULL, '2026-10-29 16:52:28', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+(2, 1, NULL, 'approved', '2026-10-29 16:52:28', NULL, '2026-10-29 16:52:28', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(3, 1, NULL, 'approved', '2026-11-30 04:51:21', NULL, '2026-11-30 04:51:21', '2026-11-29', '1', '2', '3', '4', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(4, 1, 1, 'rejected', '2026-11-30 04:51:47', '2026-11-30 04:51:51', NULL, '2026-11-29', '1', '2', '3', '4', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -1724,7 +1726,9 @@ CREATE TABLE `dbfoodorderitem` (
 --
 
 INSERT INTO `dbfoodorderitem` (`id`, `order_id`, `item_category_id`, `quantity_requested`, `quantity_delivered`) VALUES
-(1, 2, 17, 2, NULL);
+(1, 2, 17, 2, NULL),
+(2, 3, 6, 5, NULL),
+(3, 4, 17, 1, NULL);
 
 -- --------------------------------------------------------
 
@@ -1771,7 +1775,7 @@ INSERT INTO `dbinventory` (`id`, `location`, `item_category_id`, `category_name`
 (3, 'Main', 3, 'Peanut Butter', 3, 1, 23),
 (4, 'Main', 4, 'Jelly', 25, 4, 24),
 (5, 'Main', 5, 'Dried Pasta', 35, 4, 35),
-(6, 'Main', 6, 'Pasta Sauce', 39, 10, 10),
+(6, 'Main', 6, 'Pasta Sauce', 34, 10, 10),
 (7, 'Main', 7, 'Canned Chicken', 3, 10, 30),
 (8, 'Main', 8, 'Canned Tuna', 4, 9, 16),
 (9, 'Main', 9, 'Condiments', 9, 10, 32),
@@ -4225,7 +4229,7 @@ INSERT INTO `dbnotifications` (`id`, `recipient_id`, `message`, `created_at`, `i
 (58, 'ccda_admin', 'Low stock: Baked Beans has 2 boxes left (minimum 10)', '2026-11-13 21:05:19', 0, 'low_stock', 13),
 (59, 'aconsuegra', 'Low stock: Baked Beans has 2 boxes left (minimum 10)', '2026-11-13 21:05:19', 0, 'low_stock', 13),
 (60, 'jazmyne.bartlett@ccda.net', 'Low stock: Baked Beans has 2 boxes left (minimum 10)', '2026-11-13 21:05:19', 0, 'low_stock', 13),
-(83, 'vmsroot', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 0, 'low_stock', 37),
+(83, 'vmsroot', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 1, 'low_stock', 37),
 (84, 'admin', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 0, 'low_stock', 37),
 (85, 'vmsroot2', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 0, 'low_stock', 37),
 (86, 'ccda_admin', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 0, 'low_stock', 37),
@@ -5258,13 +5262,13 @@ ALTER TABLE `dbevents`
 -- AUTO_INCREMENT for table `dbfoodorder`
 --
 ALTER TABLE `dbfoodorder`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `dbfoodorderitem`
 --
 ALTER TABLE `dbfoodorderitem`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `dbinventory`
@@ -5306,7 +5310,7 @@ ALTER TABLE `dbmessages`
 -- AUTO_INCREMENT for table `dbnotifications`
 --
 ALTER TABLE `dbnotifications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=90;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=97;
 
 --
 -- AUTO_INCREMENT for table `dbpalletcounts`
@@ -5420,6 +5424,26 @@ ALTER TABLE `dbfoodorderitem`
 ALTER TABLE `dbunsortedcategories`
   ADD CONSTRAINT `item_category_id_fk` FOREIGN KEY (`item_category_id`) REFERENCES `dbitemcategory` (`id`),
   ADD CONSTRAINT `unsorted_id_fk` FOREIGN KEY (`unsorted_id`) REFERENCES `dbunsorted` (`id`);
+
+DELIMITER $$
+--
+-- Events
+--
+CREATE DEFINER=`root`@`localhost` EVENT `delete_rejected_order` ON SCHEDULE EVERY 1 DAY STARTS '2026-11-30 00:04:12' ON COMPLETION NOT PRESERVE ENABLE DO BEGIN
+    DELETE FROM dbfoodorderitem
+    WHERE order_id IN (
+        SELECT id
+        FROM dbfoodorder
+        WHERE order_status = 'rejected'
+        AND approval_date <= NOW() - INTERVAL 30 DAY
+    );
+
+    DELETE FROM dbfoodorder
+    WHERE order_status = 'rejected'
+    AND approval_date <= NOW() - INTERVAL 30 DAY;
+END$$
+
+DELIMITER ;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
