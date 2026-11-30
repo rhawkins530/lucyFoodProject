@@ -335,7 +335,9 @@ function sortCell($type, $val) {
                             <option value="fulfilled">Fulfilled</option>
                         </select>
                     </div>
-                    <a class="button" href="reviewOrders.php">Approve/Reject Orders</a>
+                    <?php if ($accessLevel >= 3): ?>
+                        <a class="button" href="reviewOrders.php">Approve/Reject Orders</a>
+                    <?php endif; ?>
                 </div>
                 <hr>
                 <br>

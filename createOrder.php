@@ -18,12 +18,6 @@
         header('Location: index.php');
         die();
     }*/
-
-    // Is user authorized to view this page?
-    if ($accessLevel < 2) {
-        header('Location: index.php');
-        die();
-    }
     
     require_once('include/input-validation.php');
     require_once('database/dbPersons.php');

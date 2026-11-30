@@ -283,7 +283,9 @@ if (isset($_GET['generate_pdf'])) {
                         <input type="hidden" name="order_id" value="<?= $id ?>">
                         <button class="fulfill-button" type="submit">Generate PDF</button>
                     </form>
-                    <?php if($order->getStatus() == "approved") echo '<a class="fulfill-button" href="viewOrderDetails.php?id='. $id . '&fulfill=1">' . "Fulfill Order" . '</a>' ?> 
+                    <?php if ($accessLevel >= 2): ?>
+                        <?php if($order->getStatus() == "approved") echo '<a class="fulfill-button" href="viewOrderDetails.php?id='. $id . '&fulfill=1">' . "Fulfill Order" . '</a>' ?> 
+                    <?php endif; ?>
                 </h2>
                 <?php foreach ($resolved as $title => $rows): ?>
                     <h3 style="margin:1.25rem 0 .5rem; color: var(--secondary-accent-color);"><?= htmlspecialchars($title) ?></h3>
