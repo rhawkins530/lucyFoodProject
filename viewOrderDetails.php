@@ -9,6 +9,8 @@ if(!isset($_SESSION['_id'])) {
     exit;
 }
 
+$accessLevel = $_SESSION['access_level'] ?? 0;
+
 require_once(__DIR__ . '/database/dbinfo.php');
 require_once(__DIR__ . '/database/dbFoodOrder.php');
 require_once(__DIR__ . '/database/dbFoodOrderItem.php');
@@ -279,12 +281,19 @@ if (isset($_GET['generate_pdf'])) {
                         Order Details
                         <span class="status-badge <?= htmlspecialchars($status) ?>"><?= htmlspecialchars(ucfirst($status)) ?></span>
                     </span>
-                    <form action="generateOrderPDF.php" method="post" style="display:inline;">
-                        <input type="hidden" name="order_id" value="<?= $id ?>">
-                        <button class="fulfill-button" type="submit">Generate PDF</button>
-                    </form>
-                    <?php if ($accessLevel >= 2): ?>
-                        <?php if($order->getStatus() == "approved") echo '<a class="fulfill-button" href="viewOrderDetails.php?id='. $id . '&fulfill=1">' . "Fulfill Order" . '</a>' ?> 
+                    
+                    <?php if ($status !== 'pending'): ?>
+                        <form action="generateOrderPDF.php" method="post" style="display:inline;">
+                            <input type="hidden" name="order_id" value="<?= $id ?>">
+                            <button class="fulfill-button" type="submit">Generate PDF</button>
+                        </form>
+                    <?php endif; ?>
+
+                    <?php if ($accessLevel >= 1 && $status === 'approved'): ?>
+                        <a class="fulfill-button"
+                        href="viewOrderDetails.php?id=<?= $id ?>&fulfill=1">
+                            Fulfill Order
+                        </a>
                     <?php endif; ?>
                 </h2>
                 <?php foreach ($resolved as $title => $rows): ?>
