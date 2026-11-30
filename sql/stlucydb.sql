@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1
--- Generation Time: Nov 23, 2026 at 09:02 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.4.27
+-- Host: localhost
+-- Generation Time: Nov 30, 2026 at 04:10 AM
+-- Server version: 10.4.28-MariaDB
+-- PHP Version: 8.2.4
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -1772,17 +1772,17 @@ INSERT INTO `dbinventory` (`id`, `location`, `item_category_id`, `category_name`
 (4, 'Main', 4, 'Jelly', 25, 4, 24),
 (5, 'Main', 5, 'Dried Pasta', 35, 4, 35),
 (6, 'Main', 6, 'Pasta Sauce', 39, 10, 10),
-(7, 'Main', 7, 'Canned Chicken', 3, 10, 30),
+(7, 'Main', 7, 'Canned Chicken', 7, 10, 30),
 (8, 'Main', 8, 'Canned Tuna', 4, 9, 16),
 (9, 'Main', 9, 'Condiments', 9, 10, 32),
 (10, 'Main', 10, 'Green Beans', 28, 2, 38),
 (11, 'Main', 11, 'Corn', 6, 10, 39),
 (12, 'Main', 12, 'Mixed Vegetables', 27, 1, 32),
-(13, 'Main', 13, 'Baked Beans', 2, 10, 27),
+(13, 'Main', 13, 'Baked Beans', 4, 10, 27),
 (14, 'Main', 14, 'Canned/Dried Beans', 17, 10, 38),
 (15, 'Main', 15, 'Canned Fruit Mixed', 18, 7, 15),
 (16, 'Main', 16, 'Canned Peaches', 27, 6, 2),
-(17, 'Main', 17, 'Canned Pasta', 34, 3, 1),
+(17, 'Main', 17, 'Canned Pasta', 38, 3, 1),
 (18, 'Main', 18, 'Carrots', 36, 6, 15),
 (19, 'Main', 19, 'Peas', 34, 1, 24),
 (20, 'Main', 20, 'Ramen', 29, 6, 22),
@@ -1793,7 +1793,7 @@ INSERT INTO `dbinventory` (`id`, `location`, `item_category_id`, `category_name`
 (25, 'Main', 25, 'White Flour', 37, 6, 23),
 (26, 'Main', 26, 'Soup', 23, 2, 0),
 (27, 'Main', 27, 'Juice', 37, 9, 26),
-(28, 'Main', 28, 'Baking Goods', 32, 8, 9),
+(28, 'Main', 28, 'Baking Goods', 44, 8, 9),
 (29, 'Main', 29, 'Macaroni and Cheese', 28, 8, 26),
 (32, 'Main', 0, 'test', 0, 0, 0),
 (33, 'Main', 30, 'Meal Helpers', 6, 0, 0),
@@ -1803,10 +1803,12 @@ INSERT INTO `dbinventory` (`id`, `location`, `item_category_id`, `category_name`
 (37, 'Main', 34, 'Vegetable', -3, 0, 0),
 (38, 'Main', 35, 'Tomato Product', 0, 0, 0),
 (39, 'Main', 36, 'Tortilla', 0, 0, 0),
-(40, 'Main', 37, 'Bagged Dry Bean', 7, 0, 0),
+(40, 'Main', 37, 'Bagged Dry Bean', 9, 0, 0),
 (41, 'Annex', 28, 'Baking Goods', 3, 0, 0),
 (42, 'Annex', 1, 'Cereal/Oatmeal', 2, 0, 0),
-(43, 'Annex', 37, 'Bagged Dry Bean', 12, 0, 0);
+(43, 'Annex', 37, 'Bagged Dry Bean', 12, 0, 0),
+(44, 'Annex', 7, 'Canned Chicken', 1, 0, 0),
+(45, 'Annex', 33, 'Canned Meat', 2, 0, 0);
 
 -- --------------------------------------------------------
 
@@ -1923,7 +1925,20 @@ INSERT INTO `dbinventoryhistory` (`id`, `inventory_id`, `change_amount`, `change
 (70, 28, 3, '2026-11-22 05:00:00', 1),
 (71, 1, 2, '2026-11-22 05:00:00', 1),
 (72, 37, 5, '2026-11-23 05:00:00', 1),
-(73, 37, 7, '2026-11-23 05:00:00', 1);
+(73, 37, 7, '2026-11-23 05:00:00', 1),
+(75, 17, 1, '2026-11-30 00:43:36', 1),
+(76, 17, 1, '2026-11-30 00:43:47', 1),
+(77, 17, 1, '2026-11-30 00:44:33', 1),
+(78, 28, 1, '2026-11-30 00:47:38', 1),
+(79, 28, 1, '2026-11-30 00:47:57', 1),
+(80, 17, 1, '2026-11-30 00:49:41', 1),
+(81, 28, 10, '2026-11-30 00:56:12', 1),
+(82, 45, 2, '2026-11-30 01:36:33', 1),
+(83, 40, 1, '2026-11-30 01:53:41', 1),
+(84, 7, 4, '2026-11-30 02:14:11', 1),
+(85, 13, 1, '2026-11-30 02:16:33', 1),
+(86, 40, 1, '2026-11-30 02:17:07', 1),
+(87, 13, 1, '2026-11-30 02:37:57', 1);
 
 -- --------------------------------------------------------
 
@@ -1933,51 +1948,52 @@ INSERT INTO `dbinventoryhistory` (`id`, `inventory_id`, `change_amount`, `change
 
 CREATE TABLE `dbitemcategory` (
   `id` int(11) NOT NULL,
-  `name` varchar(50) NOT NULL
+  `name` varchar(50) NOT NULL,
+  `barcode` varchar(64) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `dbitemcategory`
 --
 
-INSERT INTO `dbitemcategory` (`id`, `name`) VALUES
-(1, 'Cereal/Oatmeal'),
-(2, 'Cooking Oil'),
-(3, 'Peanut Butter'),
-(4, 'Jelly'),
-(5, 'Dried Pasta'),
-(6, 'Pasta Sauce'),
-(7, 'Canned Chicken'),
-(8, 'Canned Tuna'),
-(9, 'Condiments'),
-(10, 'Green Beans'),
-(11, 'Corn'),
-(12, 'Mixed Vegetables'),
-(13, 'Baked Beans'),
-(14, 'Canned/Dried Beans'),
-(15, 'Canned Fruit (Mixed)'),
-(16, 'Canned Peaches'),
-(17, 'Canned Pasta'),
-(18, 'Carrots'),
-(19, 'Peas'),
-(20, 'Ramen'),
-(21, 'Milk'),
-(22, 'Diced Tomatoes'),
-(23, 'Rice'),
-(24, 'Flour (Masa)'),
-(25, 'Flour (White)'),
-(26, 'Soup'),
-(27, 'Juice'),
-(28, 'Baking Goods'),
-(29, 'Macaroni & Cheese'),
-(30, 'Meal Helpers'),
-(31, 'Dark Beans'),
-(32, 'Snacks/Cookies'),
-(33, 'Canned Meat'),
-(34, 'Vegetable'),
-(35, 'Tomato Product'),
-(36, 'Tortilla'),
-(37, 'Bagged Dry Bean');
+INSERT INTO `dbitemcategory` (`id`, `name`, `barcode`) VALUES
+(1, 'Cereal/Oatmeal', NULL),
+(2, 'Cooking Oil', NULL),
+(3, 'Peanut Butter', NULL),
+(4, 'Jelly', NULL),
+(5, 'Dried Pasta', NULL),
+(6, 'Pasta Sauce', NULL),
+(7, 'Canned Chicken', '1234567'),
+(8, 'Canned Tuna', NULL),
+(9, 'Condiments', NULL),
+(10, 'Green Beans', NULL),
+(11, 'Corn', NULL),
+(12, 'Mixed Vegetables', NULL),
+(13, 'Baked Beans', '12345'),
+(14, 'Canned/Dried Beans', NULL),
+(15, 'Canned Fruit (Mixed)', NULL),
+(16, 'Canned Peaches', NULL),
+(17, 'Canned Pasta', '1234567890'),
+(18, 'Carrots', NULL),
+(19, 'Peas', NULL),
+(20, 'Ramen', NULL),
+(21, 'Milk', NULL),
+(22, 'Diced Tomatoes', NULL),
+(23, 'Rice', NULL),
+(24, 'Flour (Masa)', NULL),
+(25, 'Flour (White)', NULL),
+(26, 'Soup', NULL),
+(27, 'Juice', NULL),
+(28, 'Baking Goods', '123456'),
+(29, 'Macaroni & Cheese', NULL),
+(30, 'Meal Helpers', NULL),
+(31, 'Dark Beans', NULL),
+(32, 'Snacks/Cookies', NULL),
+(33, 'Canned Meat', '123456789'),
+(34, 'Vegetable', NULL),
+(35, 'Tomato Product', NULL),
+(36, 'Tortilla', NULL),
+(37, 'Bagged Dry Bean', '1234');
 
 -- --------------------------------------------------------
 
@@ -4225,12 +4241,30 @@ INSERT INTO `dbnotifications` (`id`, `recipient_id`, `message`, `created_at`, `i
 (58, 'ccda_admin', 'Low stock: Baked Beans has 2 boxes left (minimum 10)', '2026-11-13 21:05:19', 0, 'low_stock', 13),
 (59, 'aconsuegra', 'Low stock: Baked Beans has 2 boxes left (minimum 10)', '2026-11-13 21:05:19', 0, 'low_stock', 13),
 (60, 'jazmyne.bartlett@ccda.net', 'Low stock: Baked Beans has 2 boxes left (minimum 10)', '2026-11-13 21:05:19', 0, 'low_stock', 13),
-(83, 'vmsroot', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 0, 'low_stock', 37),
+(83, 'vmsroot', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 1, 'low_stock', 37),
 (84, 'admin', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 0, 'low_stock', 37),
 (85, 'vmsroot2', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 0, 'low_stock', 37),
 (86, 'ccda_admin', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 0, 'low_stock', 37),
 (87, 'aconsuegra', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 0, 'low_stock', 37),
-(88, 'jazmyne.bartlett@ccda.net', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 0, 'low_stock', 37);
+(88, 'jazmyne.bartlett@ccda.net', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 0, 'low_stock', 37),
+(90, 'vmsroot', 'Low stock: Canned Chicken has 7 boxes left (minimum 10)', '2026-11-30 02:14:11', 1, 'low_stock', 7),
+(91, 'admin', 'Low stock: Canned Chicken has 7 boxes left (minimum 10)', '2026-11-30 02:14:11', 0, 'low_stock', 7),
+(92, 'vmsroot2', 'Low stock: Canned Chicken has 7 boxes left (minimum 10)', '2026-11-30 02:14:11', 0, 'low_stock', 7),
+(93, 'ccda_admin', 'Low stock: Canned Chicken has 7 boxes left (minimum 10)', '2026-11-30 02:14:11', 0, 'low_stock', 7),
+(94, 'aconsuegra', 'Low stock: Canned Chicken has 7 boxes left (minimum 10)', '2026-11-30 02:14:11', 0, 'low_stock', 7),
+(95, 'jazmyne.bartlett@ccda.net', 'Low stock: Canned Chicken has 7 boxes left (minimum 10)', '2026-11-30 02:14:11', 0, 'low_stock', 7),
+(97, 'vmsroot', 'Low stock: Baked Beans has 3 boxes left (minimum 10)', '2026-11-30 02:16:33', 1, 'low_stock', 13),
+(98, 'admin', 'Low stock: Baked Beans has 3 boxes left (minimum 10)', '2026-11-30 02:16:33', 0, 'low_stock', 13),
+(99, 'vmsroot2', 'Low stock: Baked Beans has 3 boxes left (minimum 10)', '2026-11-30 02:16:33', 0, 'low_stock', 13),
+(100, 'ccda_admin', 'Low stock: Baked Beans has 3 boxes left (minimum 10)', '2026-11-30 02:16:33', 0, 'low_stock', 13),
+(101, 'aconsuegra', 'Low stock: Baked Beans has 3 boxes left (minimum 10)', '2026-11-30 02:16:33', 0, 'low_stock', 13),
+(102, 'jazmyne.bartlett@ccda.net', 'Low stock: Baked Beans has 3 boxes left (minimum 10)', '2026-11-30 02:16:33', 0, 'low_stock', 13),
+(104, 'vmsroot', 'Low stock: Baked Beans has 4 boxes left (minimum 10)', '2026-11-30 02:37:57', 1, 'low_stock', 13),
+(105, 'admin', 'Low stock: Baked Beans has 4 boxes left (minimum 10)', '2026-11-30 02:37:57', 0, 'low_stock', 13),
+(106, 'vmsroot2', 'Low stock: Baked Beans has 4 boxes left (minimum 10)', '2026-11-30 02:37:57', 0, 'low_stock', 13),
+(107, 'ccda_admin', 'Low stock: Baked Beans has 4 boxes left (minimum 10)', '2026-11-30 02:37:57', 0, 'low_stock', 13),
+(108, 'aconsuegra', 'Low stock: Baked Beans has 4 boxes left (minimum 10)', '2026-11-30 02:37:57', 0, 'low_stock', 13),
+(109, 'jazmyne.bartlett@ccda.net', 'Low stock: Baked Beans has 4 boxes left (minimum 10)', '2026-11-30 02:37:57', 0, 'low_stock', 13);
 
 -- --------------------------------------------------------
 
@@ -4396,7 +4430,9 @@ INSERT INTO `dbpersons` (`personId`, `id`, `first_name`, `last_name`, `email`, `
 (10, 'rbrt', 'Robert', 'Burton', 'rbrt1248@gmail.com', 'admin', 'Inactive', '$2y$10$3gZWuMzmsWZNM3Cvt1j/JOwvDfrRJ2QMbS1BJ35VG4OfVwpIhAvt2', 0),
 (11, 'aconsuegra', 'Allison', 'Consuegra', 'allisonconsuegra0@gmail.com', 'Superadmin', 'Active', '$2y$10$3tWO/ffX7TlUX.qnzAW8vO4rq0ALGXOdsDnbNVq54bByQ.pS1ZIQm', 0),
 (12, 'dev', 'eron', 'hardin', 'eronhardin2002@gmail.com', 'admin', 'Deleted', '$2y$10$Jkl5e1MIk3bnfBEFXfxEC.w0.qBYH7AKzYlyLghvsnLmv9moMSMeq', 0),
-(13, 'jazmyne.bartlett@ccda.net', 'Jazmyne', 'Bartlett', 'Jazmyne.bartlett@ccda.net', 'Admin', 'Active', '$2y$10$udcW6zeb/C1MRGNGRXiy/.Ia4noOL0ZvHL33TiuJ2ociuaSVPrLzC', 0);
+(13, 'jazmyne.bartlett@ccda.net', 'Jazmyne', 'Bartlett', 'Jazmyne.bartlett@ccda.net', 'Admin', 'Active', '$2y$10$udcW6zeb/C1MRGNGRXiy/.Ia4noOL0ZvHL33TiuJ2ociuaSVPrLzC', 0),
+(14, '4dev', 'dev', 'tester', 'test_dev@gmail.com', 'team_member', 'Active', '$2y$10$Khp2Oar9uuupKzXeGI7.IOU9fSU/1BYrp52BqWvs75TS6n7lwfKmi', 0),
+(15, 'test4', 'testttt', 'testttt', 'testfoodsched@gmail.com', 'food_scheduler', 'Active', '$2y$10$N6Wzxf3L3PQLKk9GWAhvQ..svHOV7tOC.jKtF2utw2O4Eb1k3IRpW', 0);
 
 -- --------------------------------------------------------
 
@@ -5270,7 +5306,7 @@ ALTER TABLE `dbfoodorderitem`
 -- AUTO_INCREMENT for table `dbinventory`
 --
 ALTER TABLE `dbinventory`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=44;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=46;
 
 --
 -- AUTO_INCREMENT for table `dbinventoryevent`
@@ -5282,7 +5318,7 @@ ALTER TABLE `dbinventoryevent`
 -- AUTO_INCREMENT for table `dbinventoryhistory`
 --
 ALTER TABLE `dbinventoryhistory`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=75;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=88;
 
 --
 -- AUTO_INCREMENT for table `dbitemcategory`
@@ -5306,7 +5342,7 @@ ALTER TABLE `dbmessages`
 -- AUTO_INCREMENT for table `dbnotifications`
 --
 ALTER TABLE `dbnotifications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=90;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=111;
 
 --
 -- AUTO_INCREMENT for table `dbpalletcounts`
@@ -5324,7 +5360,7 @@ ALTER TABLE `dbpalletevent`
 -- AUTO_INCREMENT for table `dbpersons`
 --
 ALTER TABLE `dbpersons`
-  MODIFY `personId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `personId` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `dbreports`
