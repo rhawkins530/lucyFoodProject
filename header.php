@@ -911,12 +911,14 @@ if (date("H:i:s") > "18:19:59") {
         $permission_array['viewadditemcategory.php'] = 3;
         $permission_array['viewmodifyitemcategory.php'] = 3;
         $permission_array['createreports.php'] = 3;
+        $permission_array['managebarcodes.php'] = 3;
 
         //FOOD SCHEDULER & ABOVE PERM 
         $permission_array['revieworders.php'] = 2;
 
 
         //TEAM MEMBER & ABOVE PERM
+        $permission_array['scaninventory.php'] = 1;
         $permission_array['addinventory.php'] = 1;
         $permission_array['editinventory.php'] = 1;
         $permission_array['inventory.php'] = 1;

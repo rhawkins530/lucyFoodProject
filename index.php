@@ -590,6 +590,15 @@
         <div class="large-text-sub" style="color:white;">Manage Item Categories</div>
         <div class="graph-text" style="color:white;">Add, edit, and delete item categories.</div>
     </div>
+
+    <div class="content-box-test" onclick="window.location.href='manageBarcodes.php'" style="background-color: #207BC1; border-radius: 12px; padding: 20px; color: white;">
+        <div class="icon-overlay">
+            <img style="border-radius: 5px;" src="images/barcode.png" alt="Barcode Icon">
+        </div>
+
+        <div class="large-text-sub" style="color:white;">Manage Barcodes</div>
+        <div class="graph-text" style="color:white;">Add, update, and remove barcodes.</div>
+    </div>
 </div>
 <!--
         <div class="nav-buttons">
@@ -864,6 +873,16 @@
                 <div class="graph-text" style="color:white;">View an log of all changes to inventory.</div>
         </div>
     <?php endif; ?>
+
+    <!-- Scan Barcode -->
+    <div class="content-box-test" onclick="window.location.href='scanInventory.php'" style="background-color: #207BC1; border-radius: 12px; padding: 20px; color: white;">
+        <div class="icon-overlay">
+            <img style="border-radius: 5px;" src="images/barcode.png" alt="Barcode Icon">
+        </div>
+        <div class="large-text-sub" style="color:white;">Scan Barcode</div>
+        <div class="graph-text" style="color:white;">Add Inventory by Scanning Barcodes.</div>
+    </div>
+
 
     <!-- Weekly Inventory Report
     <div class="content-box-test" onclick="window.location.href='viewWeeklyReport.php'" style="background-color: #4d98f3; border-radius: 12px; padding: 20px; color: white;">
