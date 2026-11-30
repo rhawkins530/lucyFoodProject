@@ -1,4 +1,3 @@
-
 <?php
 /*
  * scanInventory.php
@@ -411,7 +410,7 @@ $barcodeMap['ANNEX'] = ['type' => 'location', 'name' => 'Annex'];
                     input.placeholder = 'Enter MAIN or ANNEX';
                     setStatus('Step 1 complete. Category selected: ' + match.name + '. Step 2: enter the number of boxes. Step 3: scan MAIN or ANNEX to save. You can scan another category now if you need to change it.');
                     input.value = '';
-                    input.placeholder = 'Scan or enter another category, or scan MAIN / ANNEX';
+                    input.placeholder = 'Scan or enter location to submit';
                     input.focus();
                     return;
                 }
