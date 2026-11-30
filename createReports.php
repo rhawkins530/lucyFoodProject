@@ -53,7 +53,7 @@
         // When the button was clicked, this is when the report was generated
         $dateCreated = date('Y-m-d H:i:s');
 
-        $reportId = addReport($reportType, $userID, $dateCreated);
+        $reportId = addReport($reportType, $userID, $dateCreated, $_POST);
         if ($reportId !== false) {
             header('Location: createReports.php?generated=1');
             die();
@@ -542,6 +542,7 @@
                     <?php foreach ($inventoryReportRows as $index => $row): ?>
                     <tr>
                         <td><?= htmlspecialchars($row['category']) ?></td>
+                        <input type="hidden" name="rows[<?= $index ?>][category]" value="<?= htmlspecialchars($row['category']) ?>">
                         <?php foreach (['location' => 'Location', 'container' => 'Container', 'status' => 'Status', 'weight' => 'Weight'] as $field => $label): ?>
                         <td>
                             <input type="text" name="rows[<?= $index ?>][<?= $field ?>]" class="report-input" placeholder="--"
