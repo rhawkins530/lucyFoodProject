@@ -164,7 +164,9 @@ function drawDynamicTable(
                 ) ?: '';
             }
 
-            $cells[] = TableCell::text($value);
+            $cells[] = TableCell::text($value)
+                ->font('F1', 9, $regularMetrics)
+                ->textColor(Color::black());
         }
 
         // Alternate row backgrounds.
