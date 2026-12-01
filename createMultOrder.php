@@ -566,7 +566,7 @@
                     </div>
                     <div class="updateInv-row">
                         <label class="updateInv-label" for="poc_phone">POC Phone Number</label>
-                        <input type="tel" id="poc_phone" name="poc_phone" value="<?php echo htmlspecialchars($_POST['poc_phone'] ?? ''); ?>" required>
+                        <input type="tel" id="poc_phone" name="poc_phone" value="<?php echo htmlspecialchars($_POST['poc_phone'] ?? ''); ?>" pattern="<?php echo htmlspecialchars(PHONE_PATTERN); ?>" title="Enter a 10-digit phone number, e.g. 540-555-0100" required>
                     </div>
                     <div class="updateInv-row">
                         <label class="updateInv-label" for="secondary_poc_name">Secondary POC</label>
@@ -574,7 +574,7 @@
                     </div>
                     <div class="updateInv-row">
                         <label class="updateInv-label" for="secondary_poc_phone">Secondary POC Phone Number</label>
-                        <input type="tel" id="secondary_poc_phone" name="secondary_poc_phone" value="<?php echo htmlspecialchars($_POST['secondary_poc_phone'] ?? ''); ?>">
+                        <input type="tel" id="secondary_poc_phone" name="secondary_poc_phone" value="<?php echo htmlspecialchars($_POST['secondary_poc_phone'] ?? ''); ?>" pattern="<?php echo htmlspecialchars(PHONE_PATTERN); ?>" title="Enter a 10-digit phone number, e.g. 540-555-0100">
                     </div>
                     <div class="updateInv-row">
                         <label class="updateInv-label" for="special_instructions">Special Instructions (Optional)</label>
