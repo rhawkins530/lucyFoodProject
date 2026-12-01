@@ -47,9 +47,46 @@
     // The To date can't be before the From date
     $dateRangeInvalid = $fromDate !== '' && $toDate !== '' && $toDate < $fromDate;
 
+    // Choices for the Location, Container and Status dropdowns in End of Year, Quarterly and
+    // Total Available Inventory Reports. An empty value means nothing was chosen ("--").
+    $reportFieldOptions = [
+        'location' => ['Annex', 'Main'],
+        'container' => ['Gaylord', 'Blue Boy', 'X-Large'],
+        'status' => ['sorted', 'unsorted'],
+    ];
+
+    // Check the rows sent back: each dropdown must be empty or one of its choices, and each
+    // weight must be empty or a number of 0 or more (decimals allowed). The browser already
+    // enforces this; this check stops a report from being saved if it was bypassed.
+    $rowValuesInvalid = false;
+    if (in_array($reportType, $inventoryReportTypes, true) && isset($_POST['rows']) && is_array($_POST['rows'])) {
+        foreach ($_POST['rows'] as $row) {
+            if (!is_array($row)) {
+                $rowValuesInvalid = true;
+                break;
+            }
+            foreach ($reportFieldOptions as $field => $options) {
+                $value = $row[$field] ?? '';
+                if (!is_string($value) || ($value !== '' && !in_array($value, $options, true))) {
+                    $rowValuesInvalid = true;
+                }
+            }
+            $weight = $row['weight'] ?? '';
+            if (!is_string($weight) || ($weight !== '' && (!is_numeric($weight) || (float)$weight < 0))) {
+                $rowValuesInvalid = true;
+            }
+        }
+    }
+    // Total Inventory Weight (End of Year and Quarterly Reports) follows the same rule as Weight
+    $totalWeightPosted = $_POST['total-weight'] ?? '';
+    if (in_array($reportType, $reportTypesWithTotalWeight, true)
+        && (!is_string($totalWeightPosted) || ($totalWeightPosted !== '' && (!is_numeric($totalWeightPosted) || (float)$totalWeightPosted < 0)))) {
+        $rowValuesInvalid = true;
+    }
+
     // Step 2: the user clicked "Generate Report"
     $reportSaveFailed = false;
-    if ($reportType !== null && isset($_POST['generate-report']) && !$dateRangeInvalid) {
+    if ($reportType !== null && isset($_POST['generate-report']) && !$dateRangeInvalid && !$rowValuesInvalid) {
         // When the button was clicked, this is when the report was generated
         $dateCreated = date('Y-m-d H:i:s');
 
@@ -72,7 +109,7 @@
     $totalWeight = isset($_POST['total-weight']) && is_string($_POST['total-weight']) ? $_POST['total-weight'] : '';
 
     // End of Year, Quarterly, and Total Available Inventory Reports list the inventory items.
-    // Category comes from dbinventory; the other fields are text boxes.
+    // Category comes from dbinventory; Location, Container and Status are dropdowns and Weight is a number box.
     $inventoryReportRows = null;
     if (in_array($reportType, $inventoryReportTypes, true)) {
         $inventoryReportRows = [];
@@ -519,8 +556,13 @@
                 <?php if ($dateRangeInvalid): ?>
                     <p class="report-error">The To date can't be before the From date.</p>
                 <?php endif; ?>
+            <?php endif; ?>
+            <?php if ($rowValuesInvalid): ?>
+                <p class="report-error">Choose a Location, Container and Status from the lists, and enter each weight as a number of 0 or more.</p>
+            <?php endif; ?>
+            <?php if (in_array($reportType, $reportTypesWithTotalWeight, true)): ?>
                 <p><strong>Total Inventory Weight:</strong>
-                    <input type="text" name="total-weight" class="report-input" placeholder="--" aria-label="Total Inventory Weight" value="<?= htmlspecialchars($totalWeight) ?>">
+                    <input type="number" name="total-weight" class="report-input" placeholder="--" min="0" step="any" aria-label="Total Inventory Weight" value="<?= htmlspecialchars($totalWeight) ?>">
                 </p>
             <?php endif; ?>
         </div>
@@ -543,12 +585,22 @@
                     <tr>
                         <td><?= htmlspecialchars($row['category']) ?></td>
                         <input type="hidden" name="rows[<?= $index ?>][category]" value="<?= htmlspecialchars($row['category']) ?>">
-                        <?php foreach (['location' => 'Location', 'container' => 'Container', 'status' => 'Status', 'weight' => 'Weight'] as $field => $label): ?>
+                        <?php foreach (['location' => 'Location', 'container' => 'Container', 'status' => 'Status'] as $field => $label): ?>
                         <td>
-                            <input type="text" name="rows[<?= $index ?>][<?= $field ?>]" class="report-input" placeholder="--"
-                                   aria-label="<?= htmlspecialchars($row['category'] . ' ' . $label) ?>" value="<?= htmlspecialchars($row[$field]) ?>">
+                            <select name="rows[<?= $index ?>][<?= $field ?>]" class="report-input"
+                                    aria-label="<?= htmlspecialchars($row['category'] . ' ' . $label) ?>">
+                                <option value="">--</option>
+                                <?php foreach ($reportFieldOptions[$field] as $option): ?>
+                                <option value="<?= htmlspecialchars($option) ?>"<?= $row[$field] === $option ? ' selected' : '' ?>><?= htmlspecialchars($option) ?></option>
+                                <?php endforeach; ?>
+                            </select>
                         </td>
                         <?php endforeach; ?>
+                        <td>
+                            <!-- step="any" allows decimals; min="0" stops negative weights -->
+                            <input type="number" name="rows[<?= $index ?>][weight]" class="report-input" placeholder="--" min="0" step="any"
+                                   aria-label="<?= htmlspecialchars($row['category'] . ' Weight') ?>" value="<?= htmlspecialchars($row['weight']) ?>">
+                        </td>
                     </tr>
                     <?php endforeach; ?>
                 </tbody>
