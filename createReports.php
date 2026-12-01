@@ -498,6 +498,10 @@
         flex-direction: column;
         align-items: center;
     }
+    /* Dark mode: black box behind the report type buttons */
+    html[data-theme="dark"] .report-container {
+        background-color: black;
+    }
     .report-container h1,
     .report-container h2 {
         font-size: 1.5rem;
