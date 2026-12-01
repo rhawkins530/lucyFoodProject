@@ -184,7 +184,7 @@ function drawDynamicTable(
     return $table->draw($stream);
 }
 
-function generateReportPDF($reportType, $reportName, $reportData) {
+function generateReportPDF($reportType, $reportName, $reportData, $reportId) {
     $document = (new PdfDocumentBuilder())
         ->info((new PdfDocumentInfo())->title($reportName)->author('SLP Website'))
         ->page(function (PdfPageBuilder $page) use ($reportType, $reportData): void {
@@ -233,7 +233,7 @@ function generateReportPDF($reportType, $reportName, $reportData) {
     // (new PdfDocumentSerializer($output))->writeDocument($document);
 
     // Use forward slashes so the path works on Mac/Linux as well as Windows
-    $path = 'pdfs/'.$reportName.'.pdf';
+    $path = 'pdfs/'.$reportId.'-'.$reportName.'.pdf';
 
     $savePath = __DIR__.'/../'.$path;
     $savePath = realpath($savePath) ?: $savePath; // Resolve the absolute path, or use the original if it fails
@@ -274,15 +274,13 @@ function addReport($reportType, $creatorId, $dateCreated, $reportData) {
     $dateCreated = mysqli_real_escape_string($con, $dateCreated);
 
     try {
-        $savePath = generateReportPDF($reportType, $escapedName, $reportData);
-        $savePath = mysqli_real_escape_string($con, $savePath);
         
         // Save the report and add its id to the name together, so a report is never saved
         // without the id in its name
         $con->begin_transaction();
 
-        $query = "INSERT INTO dbreports (name, report_type, date_created, creator_id, file_path)
-                  VALUES ('$escapedName', '$reportType', '$dateCreated', '$creatorId', '$savePath')";
+        $query = "INSERT INTO dbreports (name, report_type, date_created, creator_id)
+                  VALUES ('$escapedName', '$reportType', '$dateCreated', '$creatorId')";
         if (!mysqli_query($con, $query)) {
             $con->rollback();
             mysqli_close($con);
@@ -291,7 +289,11 @@ function addReport($reportType, $creatorId, $dateCreated, $reportData) {
 
         // The id is only known once the report is saved
         $reportId = mysqli_insert_id($con);
-        $query = "UPDATE dbreports SET name = CONCAT(id, '-', name) WHERE id = $reportId";
+
+        $savePath = generateReportPDF($reportType, $escapedName, $reportData, $reportId);
+        $savePath = mysqli_real_escape_string($con, $savePath);
+
+        $query = "UPDATE dbreports SET name = CONCAT(id, '-', name), file_path = '$savePath' WHERE id = $reportId";
         if (!mysqli_query($con, $query) || !$con->commit()) {
             $con->rollback();
             mysqli_close($con);
