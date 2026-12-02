@@ -354,6 +354,17 @@ function make_a_person($result_row) {
     return $thePerson;
 }
 
+function admin_set_password($personId, $newPassword) {
+    $con = connect();
+    $hash = password_hash($newPassword, PASSWORD_BCRYPT);
+    $query = "UPDATE dbPersons SET password = ? WHERE personId = ?";
+    $stmt = mysqli_prepare($con, $query);
+    mysqli_stmt_bind_param($stmt, "ss", $hash, $personId);
+    $ok = mysqli_stmt_execute($stmt);
+    mysqli_close($con);
+    return $ok;
+}
+
 /*function add_hours_to_person($person_id, $hours) {
     $con = connect();
 

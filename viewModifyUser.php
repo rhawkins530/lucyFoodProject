@@ -81,6 +81,8 @@
             $first_name = $_POST["fname"];
             $last_name = $_POST["lname"];
             $email = $_POST["email"];
+            $newPassword = $_POST["new_password"] ?? "";
+            $confirmPassword = $_POST["confirm_password"] ?? "";
 
             // Get the submitted role, or keep the current role
             if (isset($_POST["role"])) {
@@ -98,6 +100,19 @@
             // Validate email
             if (!validateEmail($email) && !empty($email)) {
                 $errors[] = "Invalid email";
+            }
+
+            //admin password changing
+            if ($newPassword !== "") {
+                if (strlen($newPassword) < 8
+                    || !preg_match('/[a-z]/', $newPassword)
+                    || !preg_match('/[A-Z]/', $newPassword)
+                    || !preg_match('/[0-9]/', $newPassword)) {
+                    $errors[] = "Password must be at least 8 characters and include one lowercase letter, one uppercase letter, and one number";
+                }
+                if ($newPassword !== $confirmPassword) {
+                    $errors[] = "Passwords do not match";
+                }
             }
 
             // Only allow the three roles used by the project
@@ -125,6 +140,10 @@
                         $_SESSION['f_name'] = $first_name;
                         $_SESSION['l_name'] = $last_name;
                     }
+                    
+                    if ($newPassword !== "") {
+                        admin_set_password($thePerson->get_personId(), $newPassword);
+                    }
 
                     header('Location: viewAuditUsers.php');
                     die();
@@ -144,11 +163,10 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         pageheader {
-            margin-top: 3rem;
-            display: flex; justify-content: center; align-items: center;
-            position: sticky;
-            top: 1rem;
-            z-index: 6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 1.5rem 0 0 0;
         }
         .title {
             text-align: center;
@@ -167,7 +185,7 @@
             padding: 1rem;
         }
         .report-section {
-            background-color: white;
+            background-color: #D3E6F7;
             /* border: 1px solid var(--shadow-and-border-color); */
             border-radius: 15px;
             padding: 1.5rem;
@@ -183,6 +201,7 @@
             font-size: 1.5rem;
             font-weight: 500;
             margin-bottom: 1rem;
+            text-align: center;
             color: var(--secondary-accent-color);
         }
         .report-table {
@@ -376,9 +395,6 @@
             margin-bottom: 1.25rem;
         }
         @media only screen and (max-width: 768px) {
-            pageheader {
-                top: 100px;
-            }
             .title {
                 border-radius: 0;
                 background-color: #ffffff;
@@ -505,6 +521,22 @@
                                         </select>
                                     </td>
                                 </tr>
+
+                                <tr>
+                                    <td class="modify-table-label"><label class="updateInv-label" for="new_password">New Password: </label></td>
+                                    <td class="modify-table-input">
+                                        <input type="password" class="updateInv-qty" name="new_password" id="new_password"
+                                            autocomplete="new-password" placeholder="Leave blank to keep current password">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="modify-table-label"><label class="updateInv-label" for="confirm_password">Confirm Password: </label></td>
+                                    <td class="modify-table-input">
+                                        <input type="password" class="updateInv-qty" name="confirm_password" id="confirm_password"
+                                            autocomplete="new-password">
+                                    </td>
+                                </tr>
+
                                 <tr>
                                     <td class="modify-table-label"><label class="updateInv-label">Status: </label></td>
                                     <td class="modify-table-input">
