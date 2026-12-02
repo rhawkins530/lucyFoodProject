@@ -84,6 +84,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<script src="https://cdn.tailwindcss.com"></script>
     	<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;700&display=swap" rel="stylesheet">
+        <!-- Dark mode (this page doesn't include header.php, which loads it on other pages) -->
+        <link rel="stylesheet" href="css/dark.css">
+        <script>
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        </script>
 	<style>
 /* Found this on codepen :D */
 .wave {
@@ -105,6 +112,18 @@
   100% { transform: rotate( 0.0deg) }
 }
 * { font-family: Quicksand, sans-serif; }
+
+/* Dark mode: the form side turns black and its headings and labels white.
+   The "/ var(...)" part keeps Tailwind's opacity setting, as in Tailwind's own rules. */
+html[data-theme="dark"] .bg-white {
+    background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1));
+}
+html[data-theme="dark"] .text-gray-800 {
+    color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+html[data-theme="dark"] .text-gray-700 {
+    color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
 	</style>
         <title>CCDA | Log In</title>
     </head>

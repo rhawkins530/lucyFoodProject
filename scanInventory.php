@@ -322,6 +322,36 @@ $barcodeMap['ANNEX'] = ['type' => 'location', 'name' => 'Annex'];
                 }
             }
 
+            /* Dark mode: white text, dark grey panels, and slightly lighter grey boxes inside them */
+            html[data-theme="dark"] body,
+            html[data-theme="dark"] h1,
+            html[data-theme="dark"] .hint {
+                color: white;
+            }
+            html[data-theme="dark"] .panel {
+                background: #262626;
+            }
+            html[data-theme="dark"] .step-help,
+            html[data-theme="dark"] .selected,
+            html[data-theme="dark"] .status,
+            html[data-theme="dark"] .status.info {
+                background: #333333;
+                color: white;
+            }
+            /* Scan results keep their green or red edge, on a dark green or dark red box */
+            html[data-theme="dark"] .status.success {
+                background: #173d24;
+                color: white;
+            }
+            html[data-theme="dark"] .status.error {
+                background: #4a1b1b;
+                color: white;
+            }
+            /* "Done" step labels: a lighter green that shows up on dark grey */
+            html[data-theme="dark"] .step-done {
+                color: #4ade80;
+            }
+
             </style>
     </head>
     <body>

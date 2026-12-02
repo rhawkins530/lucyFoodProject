@@ -237,6 +237,26 @@ mysqli_close($con);
             color: #526274;
         }
 
+        /* Dark mode, on screen only (printed barcode labels stay black on white) */
+        @media screen {
+            html[data-theme="dark"] body,
+            html[data-theme="dark"] h1,
+            html[data-theme="dark"] .help,
+            html[data-theme="dark"] th,
+            html[data-theme="dark"] td {
+                color: white;
+            }
+
+            html[data-theme="dark"] .panel {
+                background: black;
+            }
+
+            /* The green and red message boxes stay light, so their text stays dark */
+            html[data-theme="dark"] .notice {
+                color: #172536;
+            }
+        }
+
         @media print {
             @page {
                 size: letter portrait;
