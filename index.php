@@ -1,11 +1,12 @@
 <?php
-    require_once('include/auth.php');
     ini_set('display_errors', 1);
     ini_set('display_startup_errors', 1);
     error_reporting(E_ALL);
 
     session_cache_expire(30);
     session_start();
+
+    require_once('include/auth.php');
 
     date_default_timezone_set("America/New_York");
 
