@@ -11,6 +11,13 @@ session_write_close();
     <head>
         <meta HTTP-EQUIV="REFRESH" content="2; url=index.php">
         <?php require('universal.inc') ?>
+        <!-- Dark mode (this page doesn't include header.php, which loads it on other pages) -->
+        <link rel="stylesheet" href="css/dark.css">
+        <script>
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        </script>
         <title>Logging Out</title>
     </head>
     <body>

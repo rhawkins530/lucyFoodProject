@@ -248,6 +248,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         .back-btn:hover {
             background-color: rgba(0,0,0,0.3);
         }
+        /* Dark mode: a black tint can't be seen on a black page, so use a white tint instead */
+        html[data-theme="dark"] .back-btn {
+            background-color: rgba(255,255,255,0.2);
+        }
+        html[data-theme="dark"] .back-btn:hover {
+            background-color: rgba(255,255,255,0.3);
+        }
         @media only screen and (max-width: 768px) {
             .report-table th,
             .report-table td {
