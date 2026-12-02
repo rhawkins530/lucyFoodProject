@@ -433,6 +433,54 @@
     color: red;
 }
 
+.pdf-upload-form {            /* label, file picker and Upload PDF button on one row */
+    display: grid;
+    grid-template-columns: max-content max-content max-content;
+    justify-content: start;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+.pdf-upload-form label {
+    width: auto;
+    font-weight: 600;
+    color: var(--page-font-color);
+}
+.pdf-upload-form input[type="file"] {
+    font-size: 0.9rem;
+    width: 15em;              /* just wide enough for "Choose File" + "No file chosen"; longer file names end in "..." */
+}
+.pdf-upload-form input[type="file"]::file-selector-button {   /* the "Choose File" part, styled like the site's buttons */
+    color: var(--button-font-color);
+    background-color: var(--main-color);
+    border: 3px solid rgba(255, 255, 255, 0.294);
+    border-radius: var(--button-border-radius);
+    padding: 0.4rem 1rem;
+    margin-right: 0.75rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+.pdf-upload-form input[type="file"]::file-selector-button:hover {
+    background-color: var(--accent-color);
+}
+.pdf-upload-form button {
+    justify-self: start;      /* keep it button-sized when the row stacks on phones */
+    width: auto;
+    margin: 0;
+    margin-left: calc(5px - 0.75rem);   /* about 5px after the file name instead of the full row gap */
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+}
+@media only screen and (max-width: 768px) {
+    .pdf-upload-form {        /* stack everything on narrow screens */
+        grid-template-columns: max-content;
+    }
+    .pdf-upload-form button {
+        margin-left: 0;
+    }
+}
     </style>
 </head>
 <pageheader>
@@ -444,7 +492,7 @@
         <?php foreach ($errors as $error): ?>
             <div class="error-toast"><?php echo htmlspecialchars($error); ?></div>
         <?php endforeach; ?>
-        <form action="createIndivOrder.php" method="POST" enctype="multipart/form-data">
+        <form class="pdf-upload-form" action="createIndivOrder.php" method="POST" enctype="multipart/form-data">
             <input type="hidden" name="form_type" value="pdf_submit">
             <label for="file_upload">Upload PDF</label>
             <input type="file" id="file_upload" name="user_file" accept=".pdf">
@@ -481,7 +529,7 @@
                     </div>
                     <div class="updateInv-row">
                         <label class="updateInv-label" for="poc_phone">POC Phone Number</label>
-                        <input type="tel" id="poc_phone" name="poc_phone" value="<?php echo htmlspecialchars($_POST['poc_phone'] ?? ''); ?>" required>
+                        <input type="tel" id="poc_phone" name="poc_phone" value="<?php echo htmlspecialchars($_POST['poc_phone'] ?? ''); ?>" pattern="<?php echo htmlspecialchars(PHONE_PATTERN); ?>" title="Enter a 10-digit phone number, e.g. 540-555-0100" required>
                     </div>
                     <div class="updateInv-row">
                         <label class="updateInv-label" for="secondary_poc_name">Secondary POC</label>
@@ -489,7 +537,7 @@
                     </div>
                     <div class="updateInv-row">
                         <label class="updateInv-label" for="secondary_poc_phone">Secondary POC Phone Number</label>
-                        <input type="tel" id="secondary_poc_phone" name="secondary_poc_phone" value="<?php echo htmlspecialchars($_POST['secondary_poc_phone'] ?? ''); ?>">
+                        <input type="tel" id="secondary_poc_phone" name="secondary_poc_phone" value="<?php echo htmlspecialchars($_POST['secondary_poc_phone'] ?? ''); ?>" pattern="<?php echo htmlspecialchars(PHONE_PATTERN); ?>" title="Enter a 10-digit phone number, e.g. 540-555-0100">
                     </div>
                     <div class="updateInv-row">
                         <label class="updateInv-label" for="special_instructions">Special Instructions (Optional)</label>

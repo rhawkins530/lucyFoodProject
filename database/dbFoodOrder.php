@@ -101,6 +101,15 @@ function sqlValueOrNull($con, $value) {
 }
 
 /*
+    What counts as a valid phone number on the order forms: a 10-digit US number, optionally starting
+    with 1 or +1, with optional parentheses around the area code and spaces, dots or dashes between
+    the parts. For example 5405550100, 540-555-0100, (540) 555-0100, 540.555.0100 or +1 540 555 0100.
+    Used by readOrderDetails() and as the pattern on the phone boxes in createIndivOrder.php and
+    createMultOrder.php, so the browser and the server check the same thing.
+*/
+const PHONE_PATTERN = '(\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}';
+
+/*
     Read and check the pantry, contact and delivery details from an order form.
     Used by both createIndivOrder.php and createMultOrder.php.
     Parameters:
@@ -112,7 +121,8 @@ function sqlValueOrNull($con, $value) {
 */
 function readOrderDetails($input) {
     // Form field => parameter name, label for error messages,
-    // whether the form marks it required, and the column size in dbfoodorder
+    // whether the form marks it required, the column size in dbfoodorder,
+    // and whether it must be a phone number (PHONE_PATTERN)
     $fields = [
         'submission_date'      => ['parameter' => 'pdfSubmissionDate', 'label' => 'Submission date', 'required' => true, 'maxLength' => null],
         'delivery_date'        => ['parameter' => 'requested_delivery_date', 'label' => 'Requested delivery date', 'required' => false, 'maxLength' => null],
@@ -120,9 +130,9 @@ function readOrderDetails($input) {
         'pantry_name'          => ['parameter' => 'pantry_name', 'label' => 'Pantry name', 'required' => true, 'maxLength' => 100],
         'pantry_address'       => ['parameter' => 'pantry_address', 'label' => 'Pantry address', 'required' => true, 'maxLength' => 300],
         'poc_name'             => ['parameter' => 'point_of_contact', 'label' => 'Point of contact', 'required' => true, 'maxLength' => 100],
-        'poc_phone'            => ['parameter' => 'poc_ph_number', 'label' => 'Point of contact phone', 'required' => true, 'maxLength' => 20],
+        'poc_phone'            => ['parameter' => 'poc_ph_number', 'label' => 'Point of contact phone', 'required' => true, 'maxLength' => 20, 'phone' => true],
         'secondary_poc_name'   => ['parameter' => 'secondary_poc', 'label' => 'Secondary point of contact', 'required' => false, 'maxLength' => 100],
-        'secondary_poc_phone'  => ['parameter' => 'secondary_poc_ph_num', 'label' => 'Secondary point of contact phone', 'required' => false, 'maxLength' => 20],
+        'secondary_poc_phone'  => ['parameter' => 'secondary_poc_ph_num', 'label' => 'Secondary point of contact phone', 'required' => false, 'maxLength' => 20, 'phone' => true],
         'special_instructions' => ['parameter' => 'special_instructions', 'label' => 'Special instructions', 'required' => false, 'maxLength' => 300],
     ];
 
@@ -132,6 +142,9 @@ function readOrderDetails($input) {
         $value = trim($input[$field] ?? '');
         if ($rules['required'] && $value === '') {
             $errors[] = $rules['label'] . " is required";
+        }
+        else if (!empty($rules['phone']) && $value !== '' && !preg_match('/^' . PHONE_PATTERN . '$/', $value)) {
+            $errors[] = $rules['label'] . " must be a 10-digit phone number, e.g. 540-555-0100";
         }
         else if ($rules['maxLength'] !== null && strlen($value) > $rules['maxLength']) {
             $errors[] = $rules['label'] . " must be " . $rules['maxLength'] . " characters or fewer";

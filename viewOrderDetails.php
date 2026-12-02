@@ -144,15 +144,28 @@ if (isset($_GET['generate_pdf'])) {
             margin-bottom: 1rem;
             color: var(--secondary-accent-color);
         }
-        .back-link {
+        /* Back button, styled like the Back buttons on editInventory.php and viewAddItemCategory.php */
+        .back-btn {
             display: inline-block;
             margin-bottom: 1rem;
-            color: var(--secondary-accent-color);
-            font-weight: 600;
+            padding: 0.5rem 1rem;
+            background-color: var(--main-color);
+            border: solid 3px transparent;
+            color: var(--page-font-color);
             text-decoration: none;
+            border-radius: 0.25rem;
         }
-        .back-link:hover { 
-            text-decoration: underline;
+        .back-btn:hover {
+            background-color: var(--secondary-accent-color);
+            border: solid 3px var(--accent-color);
+        }
+        /* Section titles ("Order Info") */
+        .section-title {
+            margin: 1.25rem 0 .5rem;
+            color: var(--secondary-accent-color);
+        }
+        html[data-theme="dark"] .section-title {
+            color: white;
         }
         .detail-grid {
             display: grid;
@@ -170,10 +183,15 @@ if (isset($_GET['generate_pdf'])) {
             font-weight: 500;
             word-break: break-word;
         }
-        .report-table { 
+        .report-table {
             width: 100%;
             border-collapse: collapse;
-            background: #D4E7F6; 
+            background: #D4E7F6;
+        }
+
+        /* Dark mode: black background for the order items table */
+        html[data-theme="dark"] .report-table {
+            background: black;
         }
         .report-table th,
         .report-table td {
@@ -276,7 +294,7 @@ if (isset($_GET['generate_pdf'])) {
     <?php require_once('header.php'); ?>
     <main>
         <div class="report-container">
-            <a class="back-link" href="viewOrders.php">&larr; Back to all orders</a> <!-- Back to orders list -->
+            <a class="back-btn" href="viewOrders.php">&larr; Back to all orders</a> <!-- Back to orders list -->
 
             <div class="report-section">
                 <h2 class="heading">
@@ -300,7 +318,7 @@ if (isset($_GET['generate_pdf'])) {
                     <?php endif; ?>
                 </h2>
                 <?php foreach ($resolved as $title => $rows): ?>
-                    <h3 style="margin:1.25rem 0 .5rem; color: var(--secondary-accent-color);"><?= htmlspecialchars($title) ?></h3>
+                    <h3 class="section-title"><?= htmlspecialchars($title) ?></h3>
                     <div class="detail-grid">
                         <?php foreach ($rows as [$label, $v]): ?>
                             <div class="detail-item">

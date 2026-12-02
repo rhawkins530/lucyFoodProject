@@ -1,0 +1,70 @@
+/* Dark mode: these rules only apply while <html> has data-theme="dark" */
+
+/* Variables from :root in css/base.css */
+html[data-theme="dark"] {
+    --page-font-color: white;
+}
+
+html[data-theme="dark"] body {
+    background-color: black;
+}
+
+html[data-theme="dark"] .report-section {
+    background-color: black;
+}
+
+html[data-theme="dark"] .edit-container {
+    background-color: black;
+}
+
+html[data-theme="dark"] .title {
+    color: white;
+    background-color: black;
+}
+
+html[data-theme="dark"] .report-section h2 {
+    color: white;
+}
+
+/* !important because personSearch.php forces its labels black with !important */
+html[data-theme="dark"] label {
+    color: white !important;
+}
+
+/* Dropdowns and input boxes (not buttons, checkboxes or radio buttons).
+   !important because some pages force a white background with !important.
+   color-scheme: dark makes the browser draw their own parts dark too
+   (the dropdown list, the date and time picker icons). */
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] input:not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="image"]):not([type="file"]) {
+    background-color: #1e1e1e !important;
+    color: white !important;
+    border-color: #555555;
+    color-scheme: dark;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: #9a9a9a;
+}
+
+/* index.php sets this bar to white with !important, so this needs !important too */
+html[data-theme="dark"] .full-width-bar-sub {
+    background-color: black !important;
+}
+
+/* The bar across the top of logout.php (base.css colors <nav> white) */
+html[data-theme="dark"] nav {
+    background-color: black;
+}
+
+/* The ☰ icon in that bar is a dark image: brightness(0) makes it black, invert(1) turns that white */
+html[data-theme="dark"] #menu-toggle {
+    filter: brightness(0) invert(1);
+}
+
+/* Dashboard headings ("Welcome back", "Admin Control Panel", "Warehouse Management Dashboard").
+   index.php colors every h2 dark grey with !important, so this needs !important too */
+html[data-theme="dark"] :is(.welcome-heading, .control-heading, .dashboard-heading) h2 {
+    color: white !important;
+}

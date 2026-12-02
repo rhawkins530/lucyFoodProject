@@ -4,17 +4,18 @@ include_once('dbinfo.php');
 include_once(dirname(__FILE__).'/../domain/InventoryItem.php');
 include_once(dirname(__FILE__).'/dbNotifications.php');
 
-function addInventoryItem($categoryId, $categoryName, $quantity, $minimum = 0, $allocated = 0) {
+function addInventoryItem($categoryId, $location, $categoryName, $quantity, $minimum = 0, $allocated = 0) {
     $con = connect();
     $categoryId   = (int)$categoryId;
+    $location     = mysqli_real_escape_string($con, $location);
     $quantity     = (int)$quantity;
     $minimum      = (int)$minimum;
     $allocated    = (int)$allocated;
     $categoryName = mysqli_real_escape_string($con, $categoryName);
 
     $query = "INSERT INTO dbinventory
-                (item_category_id, category_name, current_quantity, minimum_quantity, allocated_quantity)
-            VALUES ($categoryId, '$categoryName', $quantity, $minimum, $allocated)";
+                (item_category_id, location, category_name, current_quantity, minimum_quantity, allocated_quantity)
+            VALUES ($categoryId, '$location', '$categoryName', $quantity, $minimum, $allocated)";
     $ok = mysqli_query($con, $query);
     mysqli_close($con);
     return $ok;
@@ -329,7 +330,7 @@ function getAllInventoryItems() {
     $result = mysqli_query($con, $query);
     $inventoryItems = array();
     while ($row = mysqli_fetch_assoc($result)) {
-        $inventoryItem = new InventoryItem($row['id'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
+        $inventoryItem = new InventoryItem($row['id'], $row['location'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
         $inventoryItems[] = $inventoryItem;
     }
     mysqli_close($con);

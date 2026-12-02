@@ -304,7 +304,7 @@ main:not(.login):not(.calendar-view):not(.dashboard) {
 
 /* Form Controls */
 
-input[type=text], input[type=password], input[type=date], input[type=email], input[type=number], 
+input[type=text], input[type=password], input[type=date], input[type=time], input[type=email], input[type=number], 
 input[type=tel], select, textarea, .pseudo-input, .pseudo-input-disabled {
     border: var(--text-field-border);
     border-radius: 0;
@@ -318,14 +318,14 @@ input[type=tel], select, textarea, .pseudo-input, .pseudo-input-disabled {
 
 }
 
-input[type=text]:disabled, input[type=password]:disabled, input[type=date]:disabled, input[type=number]:disabled,
+input[type=text]:disabled, input[type=password]:disabled, input[type=date]:disabled, input[type=time]:disabled, input[type=number]:disabled,
 input[type=email]:disabled, input[type=tel]:disabled, select:disabled, textarea:disabled,
 .pseudo-input-disabled {
     background-color: var(--inactive-background-color);
     color: var(--inactive-font-color);
 }
 
-input[type=text]:focus, input[type=password]:active, input[type=email]:focus, input[type=date]:focus, input[type=tel]:focus, input[type=number]:focus, select:active, textarea:focus {
+input[type=text]:focus, input[type=password]:active, input[type=email]:focus, input[type=date]:focus, input[type=time]:focus, input[type=tel]:focus, input[type=number]:focus, select:active, textarea:focus {
     outline: var(--text-field-border);
 }
 

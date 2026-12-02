@@ -118,6 +118,16 @@ $reports = getAllReports();
             background-color: #D4E7F6;
             padding: 10px;
         }
+
+        /* Dark mode: black background behind the reports table */
+        html[data-theme="dark"] .order-list-section {
+            background-color: black;
+        }
+
+        /* Dark mode: a faint highlight on the hovered row, so its white text stays readable */
+        html[data-theme="dark"] .report-table tbody tr.report-row:hover {
+            background-color: rgba(255,255,255,0.15);
+        }
         th.sortable {
             cursor: pointer;
             user-select: none;

@@ -24,6 +24,39 @@ if (date("H:i:s") > "18:19:59") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700&family=Quicksand:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Dark mode: the styles in css/dark.css only apply while <html> has data-theme="dark" -->
+    <link rel="stylesheet" href="css/dark.css">
+    <script>
+        // Turn dark mode on straight away if the user chose it before (saved in this browser),
+        // so the page doesn't show light mode first
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+
+        // Dark Mode / Light Mode button in the header
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggle = document.getElementById('theme-toggle');
+            if (!toggle) {
+                return;
+            }
+            // The button names the mode it switches to
+            function updateLabel() {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                toggle.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+            }
+            toggle.addEventListener('click', function () {
+                if (document.documentElement.getAttribute('data-theme') === 'dark') {
+                    document.documentElement.removeAttribute('data-theme');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                }
+                updateLabel();
+            });
+            updateLabel();
+        });
+    </script>
     <style>
         <?php if (empty($tailwind_mode)): ?>* {
             box-sizing: border-box;
@@ -260,6 +293,28 @@ if (date("H:i:s") > "18:19:59") {
             display: flex;
             align-items: center;
             gap: 20px;
+        }
+
+        /* Dark Mode / Light Mode button next to the bell: white outline, gold on hover like the menu */
+        .theme-toggle {
+            width: auto;
+            margin: 0;
+            padding: 6px 14px;
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background-color: transparent;
+            color: #EABD3C;
+            border-color: #EABD3C;
         }
 
         /* Dropdown Control */
@@ -653,10 +708,10 @@ if (date("H:i:s") > "18:19:59") {
             background-color: #EABD3C;
         }
 
-        /* White dropdown under the admin bell icon */
+        /* Dropdown under the admin bell icon: navy with white text, like the Food Pantry Navigation dropdown */
         .nav-links .notification-dropdown {
-            background-color: white;
-            color: #333333;
+            background-color: #163561;
+            color: white;
             font-size: 16px;
             font-weight: 400;
             cursor: default;
@@ -674,9 +729,9 @@ if (date("H:i:s") > "18:19:59") {
         /* One notification in the bell dropdown */
         .nav-links .notification-item {
             padding: 8px;
-            border-bottom: 1px solid #eeeeee;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
             white-space: normal;
-            color: #333333;
+            color: white;
             font-size: 15px;
             font-weight: 400;
         }
@@ -689,7 +744,7 @@ if (date("H:i:s") > "18:19:59") {
         .notification-time {
             display: block;
             margin-top: 2px;
-            color: #777777;
+            color: white;
             font-size: 12px;
             font-weight: 400;
         }
@@ -799,6 +854,31 @@ if (date("H:i:s") > "18:19:59") {
             .logo-container {
                 border-radius: 8px;
                 border: 2px groove #EABD3C;
+            }
+
+            /* Make room for the Dark Mode button next to the bell and user icon on phones:
+               a smaller logo, closer icons, and a smaller button with its words on two lines */
+            .logo-container {
+                padding: 5px 8px;
+            }
+
+            .logo-container img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .right-section {
+                gap: 8px;
+            }
+
+            .theme-toggle {
+                width: min-content;
+                padding: 3px 4px;
+                font-size: 10px;
+                line-height: 1.1;
+                white-space: normal;
+                text-align: center;
+                border-width: 1px;
             }
 
         }
@@ -1192,6 +1272,8 @@ if (date("H:i:s") > "18:19:59") {
 </div>
 </a>-->
 ');
+            // Dark Mode / Light Mode button, to the left of the bell
+            echo ('<button type="button" id="theme-toggle" class="theme-toggle">Dark Mode</button>');
             // Bell button: admins and higher only (access level 2+)
             if ($_SESSION['access_level'] >= 2) {
                 require_once(__DIR__ . '/database/dbNotifications.php');

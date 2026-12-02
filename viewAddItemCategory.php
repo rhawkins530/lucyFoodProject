@@ -129,6 +129,19 @@
             font-weight: 500;
             margin-bottom: 1rem;
             color: var(--secondary-accent-color);
+            text-align: center;
+        }
+        /* Center the 400px-wide column of form fields inside the section */
+        .report-section form > div {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* Center any error messages shown above the section */
+        .report-container > ul {
+            text-align: center;
+        }
+        .report-container > ul h4 {
+            text-align: center;
         }
         .back-btn {
             display: inline-block;
@@ -191,7 +204,6 @@
             <?php endif; ?>
 
             <div class ="report-section">
-                <h2>Add New Item Category</h2>
                 <form method="POST" action= "viewAddItemCategory.php">
                     <div style="display:flex; flex-direction:column; gap:1rem; max-width:400px;">
                         <div>

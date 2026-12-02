@@ -420,6 +420,16 @@ if(!empty($_GET)) {
         background-color: rgba(255,255,255,0.6);
     }
 
+    /* Dark mode: black background behind the orders table */
+    html[data-theme="dark"] .order-list-section {
+        background-color: black;
+    }
+
+    /* Dark mode: a faint highlight on the hovered row, so its white text stays readable */
+    html[data-theme="dark"] #orderBody tr:hover {
+        background-color: rgba(255,255,255,0.15);
+    }
+
 
     </style>
 </head>
