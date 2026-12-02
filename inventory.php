@@ -22,11 +22,22 @@ require_once(__DIR__ . '/database/dbItemCounts.php');
 require_once(__DIR__ . '/database/dbInventory.php');
 require_once(__DIR__ . '/database/dbUnsorted.php');
 
-
+// Handle the "Sort" button on an unsorted crate: mark it sorted and log who/when.
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['sort_id']) && $accessLevel >= 1) {
+    markUnsortedAsSorted((int)$_POST['sort_id'], $_SESSION['_id']);
+    header('Location: ' . strtok($_SERVER['REQUEST_URI'], '?') . '?status=unsorted');
+    exit;
+}
 
 // Load each list once; column sorting is handled in the browser.
 $items = getAllInventoryItems();
 $unsorted_inventories = getAllUnsortedInventories();
+// One query for every crate's categories: [crateId => [categoryName, ...]]
+$crateContents = getAllUnsortedCategoryNames();
+// Who sorted each crate and when: [crateId => ['by' => ..., 'at' => ...]]
+$sortedInfo = getAllUnsortedSortedInfo();
+// Location (Main / Annex) of each inventory row: [inventoryId => location]
+$inventoryLocations = getInventoryLocations();
 
 ?>
 
@@ -301,6 +312,17 @@ $unsorted_inventories = getAllUnsortedInventories();
             background-color: var(--secondary-accent-color);
             border: solid 3px var(--accent-color);
         }
+        .crate-categories {
+            margin: 0.5rem 0 0 1rem;
+            max-height: 200px;
+            overflow-y: auto;
+            columns: 2;
+            column-gap: 1.5rem;
+            min-width: 260px;
+        }
+        .report-table details summary {
+            cursor: pointer;
+        }
         @media only screen and (max-width: 768px) {
             pageheader {
                 top: 100px;
@@ -359,6 +381,10 @@ $unsorted_inventories = getAllUnsortedInventories();
                 background-color: #D4E7F6;
                 padding: 0;
             }
+            .crate-categories {
+                columns: 1;
+                min-width: 0;
+            }
         }
     </style>
 </head>
@@ -380,7 +406,7 @@ $unsorted_inventories = getAllUnsortedInventories();
 <div class="report-container">
             <div class="report-section">
                 <h2>Food Items</h2>
-                <select id="food-status" name=food-status">
+                <select id="food-status" name="food-status">
                     <option value="Sorted">Sorted</option>
                     <option value="Unsorted">Unsorted</option>
                 </select>
@@ -392,6 +418,7 @@ $unsorted_inventories = getAllUnsortedInventories();
                             <thead>
                                 <tr>
                                     <th data-sort-type="text" aria-sort="none"><button class="sort-button" type="button">Item Name <span aria-hidden="true">⇅</span></button></th>
+                                    <th data-sort-type="text" aria-sort="none"><button class="sort-button" type="button">Location <span aria-hidden="true">⇅</span></button></th>
                                     <th data-sort-type="number" aria-sort="none"><button class="sort-button" type="button">Total Boxes <span aria-hidden="true">⇅</span></button></th>
                                     <th data-sort-type="number" aria-sort="none"><button class="sort-button" type="button">Allocated Items <span aria-hidden="true">⇅</span></button></th>
                                     <th data-sort-type="number" aria-sort="none"><button class="sort-button" type="button">Over Allocated <span aria-hidden="true">⇅</span></button></th>
@@ -403,6 +430,7 @@ $unsorted_inventories = getAllUnsortedInventories();
                                     <?php foreach ($items as $item): ?>
                                         <tr>
                                             <td><?= htmlspecialchars($item->getCategoryName()) ?></td>
+                                            <td><?= htmlspecialchars($inventoryLocations[$item->getId()] ?? '') ?></td>
                                             <td><?= htmlspecialchars($item->getCurrentQuantity()) ?></td>
                                             <td><?= htmlspecialchars($item->getAllocatedQuantity()) ?></td>
                                             <td data-sort-value="<?= $item->getAllocatedQuantity() > $item->getCurrentQuantity() ? '1' : '0' ?>"><?= $item->getAllocatedQuantity() > $item->getCurrentQuantity() ? '✓' : '' ?></td>
@@ -427,16 +455,42 @@ $unsorted_inventories = getAllUnsortedInventories();
                                     <th data-sort-type="number" aria-sort="none"><button class="sort-button" type="button">Weight <span aria-hidden="true">⇅</span></button></th>
                                     <th data-sort-type="text" aria-sort="none"><button class="sort-button" type="button">Crate Type <span aria-hidden="true">⇅</span></button></th>
                                     <th data-sort-type="text" aria-sort="none"><button class="sort-button" type="button">State <span aria-hidden="true">⇅</span></button></th>
+                                    <th>Sorted By</th>
+                                    <th>Sorted At</th>
+                                    <th>Contents</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php if (count($unsorted_inventories) > 0): ?>
                                     <?php foreach ($unsorted_inventories as $unsorted): ?>
+                                        <?php $contents = $crateContents[$unsorted->getId()] ?? []; ?>
+                                        <?php $info = $sortedInfo[$unsorted->getId()] ?? null; ?>
                                         <tr>
                                             <td><?= htmlspecialchars($unsorted->getId()) ?></td>
                                             <td><?= htmlspecialchars($unsorted->getWeight()) ?></td>
                                             <td><?= htmlspecialchars($unsorted->getCrateType()) ?></td>
-                                            <td><?= htmlspecialchars($unsorted->getStatus())?></td>
+                                            <td<?= strcasecmp($unsorted->getStatus(), 'sorted') === 0 ? ' style="color:#2e7d32; font-weight:700;"' : '' ?>><?= htmlspecialchars($unsorted->getStatus()) ?></td>
+                                            <td><?= $info ? htmlspecialchars($info['by']) : '' ?></td>
+                                            <td><?= ($info && $info['at']) ? htmlspecialchars(date('M j, Y g:i A', strtotime($info['at']))) : '' ?></td>
+                                            <td>
+                                                <details>
+                                                    <summary>View categories (<?= count($contents) ?>)</summary>
+                                                    <ul class="crate-categories">
+                                                        <?php foreach ($contents as $categoryName): ?>
+                                                            <li><?= htmlspecialchars($categoryName) ?></li>
+                                                        <?php endforeach; ?>
+                                                    </ul>
+                                                </details>
+                                            </td>
+                                            <td>
+                                                <?php if ($accessLevel >= 1 && strcasecmp($unsorted->getStatus(), 'sorted') !== 0): ?>
+                                                    <form method="post" onsubmit="return confirm('Mark this crate as sorted?');">
+                                                        <input type="hidden" name="sort_id" value="<?= (int)$unsorted->getId() ?>">
+                                                        <button type="submit" class="modify-button">Sort</button>
+                                                    </form>
+                                                <?php endif; ?>
+                                            </td>
                                         </tr>
                                     <?php endforeach; ?>
                                 <?php else: ?>
@@ -482,6 +536,11 @@ $unsorted_inventories = getAllUnsortedInventories();
         // Update whenever the dropdown selection changes
         status.addEventListener('change', updateFields);
 
+        // After sorting a crate the page reloads with ?status=unsorted; keep the Unsorted view open
+        if (new URLSearchParams(location.search).get('status') === 'unsorted') {
+            status.value = secondOption;
+        }
+
         // Set the correct visibility when the page initially loads
         updateFields();
 
@@ -499,7 +558,8 @@ $unsorted_inventories = getAllUnsortedInventories();
 
                         table.querySelectorAll('thead th').forEach(th => {
                             th.setAttribute('aria-sort', 'none');
-                            th.querySelector('.sort-button span').textContent = '⇅';
+                            const arrow = th.querySelector('.sort-button span');
+                            if (arrow) arrow.textContent = '⇅';
                         });
                         return;
                     }
@@ -534,9 +594,12 @@ $unsorted_inventories = getAllUnsortedInventories();
                     table.querySelectorAll('thead th').forEach((th, index) => {
                         const isSorted = index === columnIndex;
                         th.setAttribute('aria-sort', isSorted ? (direction === 'asc' ? 'ascending' : 'descending') : 'none');
-                        th.querySelector('.sort-button span').textContent = isSorted
-                            ? (direction === 'asc' ? '↑' : '↓')
-                            : '⇅';
+                        const arrow = th.querySelector('.sort-button span');
+                        if (arrow) {
+                            arrow.textContent = isSorted
+                                ? (direction === 'asc' ? '↑' : '↓')
+                                : '⇅';
+                        }
                     });
                 });
             });
@@ -544,10 +607,5 @@ $unsorted_inventories = getAllUnsortedInventories();
 
         });
     </script>
-
 </body>
 </html>
-
-
-
-

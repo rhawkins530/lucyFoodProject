@@ -380,3 +380,15 @@ function getInventoryItemsUnderMinimum() {
     mysqli_close($con);
     return $inventoryItems;
 }
+
+// Location (Main / Annex) of each inventory row: [inventory id => location]
+function getInventoryLocations() {
+    $con = connect();
+    $result = mysqli_query($con, "SELECT id, location FROM dbinventory");
+    $locations = [];
+    while ($row = mysqli_fetch_assoc($result)) {
+        $locations[$row['id']] = $row['location'];
+    }
+    mysqli_close($con);
+    return $locations;
+}

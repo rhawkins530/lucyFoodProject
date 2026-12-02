@@ -126,3 +126,48 @@ function deleteUnsorted($id){
 
     return $ok;
 }
+
+function markUnsortedAsSorted($id, $userId) {
+    $con = connect();
+    $stmt = $con->prepare("UPDATE dbunsorted SET state = 'sorted', sorted_by = ?, sorted_at = NOW() WHERE id = ?");
+    $stmt->bind_param("si", $userId, $id);
+    if (!$stmt->execute()) {
+        throw new Exception("Failed to mark unsorted inventory as sorted: " . $stmt->error);
+    }
+    $stmt->close();
+    $con->close();
+}
+
+function getAllUnsortedCategoryNames() {
+    $con = connect();
+    $stmt = $con->prepare(
+        "SELECT uc.unsorted_id, ic.name
+         FROM dbunsortedcategories uc
+         JOIN dbitemcategory ic ON ic.id = uc.item_category_id
+         ORDER BY ic.name"
+    );
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $byCrate = [];
+    while ($row = $result->fetch_assoc()) {
+        $byCrate[$row['unsorted_id']][] = $row['name'];
+    }
+    $stmt->close();
+    $con->close();
+    return $byCrate;
+}
+
+// Who sorted each crate and when
+function getAllUnsortedSortedInfo() {
+    $con = connect();
+    $stmt = $con->prepare("SELECT id, sorted_by, sorted_at FROM dbunsorted WHERE sorted_by IS NOT NULL");
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $info = [];
+    while ($row = $result->fetch_assoc()) {
+        $info[$row['id']] = ['by' => $row['sorted_by'], 'at' => $row['sorted_at']];
+    }
+    $stmt->close();
+    $con->close();
+    return $info;
+}
