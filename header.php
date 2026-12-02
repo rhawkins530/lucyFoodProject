@@ -1,5 +1,6 @@
 <!-- This looks really, really great!  -Thomas -->
 <?php
+require_once('include/auth.php');
 date_default_timezone_set('America/New_York');
 /*
  * Copyright 2013 by Allen Tucker. 

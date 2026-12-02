@@ -8,6 +8,8 @@
 session_cache_expire(30);
 session_start();
 
+require_once('include/auth.php');
+
 if (!isset($_SESSION['_id'])) {
     header('Location: login.php');
     exit;

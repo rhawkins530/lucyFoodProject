@@ -2,6 +2,8 @@
     session_cache_expire(30);
     session_start();
 
+    require_once('include/auth.php');
+
     ini_set("display_errors", 1);
     error_reporting(E_ALL);
 
