@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1
--- Generation Time: Nov 30, 2026 at 06:06 AM
--- Server version: 10.11.19-MariaDB
--- PHP Version: 8.5.13
+-- Host: localhost
+-- Generation Time: Dec 02, 2026 at 07:25 AM
+-- Server version: 10.4.28-MariaDB
+-- PHP Version: 8.2.4
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -4435,7 +4435,7 @@ INSERT INTO `dbpersons` (`personId`, `id`, `first_name`, `last_name`, `email`, `
 (11, 'aconsuegra', 'Allison', 'Consuegra', 'allisonconsuegra0@gmail.com', 'Superadmin', 'Active', '$2y$10$3tWO/ffX7TlUX.qnzAW8vO4rq0ALGXOdsDnbNVq54bByQ.pS1ZIQm', 0),
 (12, 'dev', 'eron', 'hardin', 'eronhardin2002@gmail.com', 'admin', 'Deleted', '$2y$10$Jkl5e1MIk3bnfBEFXfxEC.w0.qBYH7AKzYlyLghvsnLmv9moMSMeq', 0),
 (13, 'jazmyne.bartlett@ccda.net', 'Jazmyne', 'Bartlett', 'Jazmyne.bartlett@ccda.net', 'Admin', 'Active', '$2y$10$udcW6zeb/C1MRGNGRXiy/.Ia4noOL0ZvHL33TiuJ2ociuaSVPrLzC', 0),
-(14, '4dev', 'dev', 'tester', 'test_dev@gmail.com', 'team_member', 'Active', '$2y$10$Khp2Oar9uuupKzXeGI7.IOU9fSU/1BYrp52BqWvs75TS6n7lwfKmi', 0),
+(14, '4dev', 'dev', 'tester', 'test_dev@gmail.com', 'Team Member', 'Active', '$2y$10$GweWg2.bpilpTQ5wqQHNJuAzP9WQxFYgLEINx6W6GWlfTfBPiu0iy', 0),
 (15, 'test4', 'testttt', 'testttt', 'testfoodsched@gmail.com', 'food_scheduler', 'Active', '$2y$10$N6Wzxf3L3PQLKk9GWAhvQ..svHOV7tOC.jKtF2utw2O4Eb1k3IRpW', 0);
 
 -- --------------------------------------------------------
@@ -4863,8 +4863,18 @@ CREATE TABLE `dbunsorted` (
   `id` int(11) NOT NULL,
   `weight` decimal(10,2) NOT NULL,
   `crate_type` varchar(30) NOT NULL,
-  `state` varchar(30) NOT NULL
+  `state` varchar(30) NOT NULL,
+  `sorted_by` varchar(255) DEFAULT NULL,
+  `sorted_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `dbunsorted`
+--
+
+INSERT INTO `dbunsorted` (`id`, `weight`, `crate_type`, `state`, `sorted_by`, `sorted_at`) VALUES
+(10, 12.64, 'Gaylord (M)', 'sorted', 'vmsroot', '2026-12-02 00:55:52'),
+(11, 65.32, 'X-Large', 'received', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -4877,6 +4887,54 @@ CREATE TABLE `dbunsortedcategories` (
   `unsorted_id` int(11) NOT NULL,
   `item_category_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `dbunsortedcategories`
+--
+
+INSERT INTO `dbunsortedcategories` (`id`, `unsorted_id`, `item_category_id`) VALUES
+(60, 10, 15),
+(61, 10, 16),
+(62, 10, 29),
+(63, 10, 21),
+(64, 10, 6),
+(65, 11, 37),
+(66, 11, 13),
+(67, 11, 28),
+(68, 11, 7),
+(69, 11, 15),
+(70, 11, 33),
+(71, 11, 17),
+(72, 11, 16),
+(73, 11, 8),
+(74, 11, 14),
+(75, 11, 18),
+(76, 11, 1),
+(77, 11, 9),
+(78, 11, 2),
+(79, 11, 11),
+(80, 11, 31),
+(81, 11, 22),
+(82, 11, 5),
+(83, 11, 24),
+(84, 11, 25),
+(85, 11, 10),
+(86, 11, 4),
+(87, 11, 27),
+(88, 11, 29),
+(89, 11, 30),
+(90, 11, 21),
+(91, 11, 12),
+(92, 11, 6),
+(93, 11, 3),
+(94, 11, 19),
+(95, 11, 20),
+(96, 11, 23),
+(97, 11, 32),
+(98, 11, 26),
+(99, 11, 35),
+(100, 11, 36),
+(101, 11, 34);
 
 -- --------------------------------------------------------
 
@@ -4891,6 +4949,14 @@ CREATE TABLE `dbunsortedhistory` (
   `change_date` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `changer_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `dbunsortedhistory`
+--
+
+INSERT INTO `dbunsortedhistory` (`id`, `unsorted_id`, `change_amount`, `change_date`, `changer_id`) VALUES
+(9, 10, 12, '2026-12-02 05:38:10', 0),
+(10, 11, 65, '2026-12-02 05:53:58', 0);
 
 -- --------------------------------------------------------
 
@@ -5346,7 +5412,7 @@ ALTER TABLE `dbmessages`
 -- AUTO_INCREMENT for table `dbnotifications`
 --
 ALTER TABLE `dbnotifications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=97;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=110;
 
 --
 -- AUTO_INCREMENT for table `dbpalletcounts`
@@ -5412,19 +5478,19 @@ ALTER TABLE `dbsuggestions`
 -- AUTO_INCREMENT for table `dbunsorted`
 --
 ALTER TABLE `dbunsorted`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `dbunsortedcategories`
 --
 ALTER TABLE `dbunsortedcategories`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=60;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=102;
 
 --
 -- AUTO_INCREMENT for table `dbunsortedhistory`
 --
 ALTER TABLE `dbunsortedhistory`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `discussion_replies`
@@ -5460,26 +5526,6 @@ ALTER TABLE `dbfoodorderitem`
 ALTER TABLE `dbunsortedcategories`
   ADD CONSTRAINT `item_category_id_fk` FOREIGN KEY (`item_category_id`) REFERENCES `dbitemcategory` (`id`),
   ADD CONSTRAINT `unsorted_id_fk` FOREIGN KEY (`unsorted_id`) REFERENCES `dbunsorted` (`id`);
-
-DELIMITER $$
---
--- Events
---
-CREATE DEFINER=`root`@`localhost` EVENT `delete_rejected_order` ON SCHEDULE EVERY 1 DAY STARTS '2026-11-30 00:04:12' ON COMPLETION NOT PRESERVE ENABLE DO BEGIN
-    DELETE FROM dbfoodorderitem
-    WHERE order_id IN (
-        SELECT id
-        FROM dbfoodorder
-        WHERE order_status = 'rejected'
-        AND approval_date <= NOW() - INTERVAL 30 DAY
-    );
-
-    DELETE FROM dbfoodorder
-    WHERE order_status = 'rejected'
-    AND approval_date <= NOW() - INTERVAL 30 DAY;
-END$$
-
-DELIMITER ;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
