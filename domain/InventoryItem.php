@@ -7,14 +7,16 @@
 class InventoryItem {
 
     private $id; // Primary key
+    private $location;
     private $item_category_id; // Foreign Key
     private $category_name;
     private $current_quantity;
     private $minimum_quantity;
     private $allocated_quantity;
 
-    function __construct($id, $item_category_id, $category_name, $current_quantity, $minimum_quantity, $allocated_quantity) {
+    function __construct($id, $location, $item_category_id, $category_name, $current_quantity, $minimum_quantity, $allocated_quantity) {
         $this->id = $id;
+        $this->location = $location;
         $this->item_category_id = $item_category_id;
         $this->category_name = $category_name;
         $this->current_quantity = $current_quantity;
@@ -44,5 +46,9 @@ class InventoryItem {
 
     function getAllocatedQuantity() {
         return $this->allocated_quantity;
+    }
+
+    function getLocation() {
+        return $this->location;
     }
 }
