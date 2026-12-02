@@ -184,70 +184,141 @@ function drawDynamicTable(
     return $table->draw($stream);
 }
 
-function generateReportPDF($reportType, $reportName, $reportData, $reportId) {
+function generateReportPDF($reportType, $reportName, $reportData) {
+
+    $rowsPerPage = 35;
+
+    // Divide the rows into chunks.
+    $rowChunks = array_chunk(
+        $reportData['rows'],
+        $rowsPerPage
+    );
+
     $document = (new PdfDocumentBuilder())
-        ->info((new PdfDocumentInfo())->title($reportName)->author('SLP Website'))
-        ->page(function (PdfPageBuilder $page) use ($reportType, $reportData): void {
-            $page
-                ->size(...PdfPageSize::LETTER)
-                ->useType1Font('F1', 'Helvetica')
-                ->useType1Font('F2', 'Helvetica-Bold')
-                ->content(function (PdfContentStreamBuilder $s) use ($reportType, $reportData): void {
-                    $box = TextBox::create(
-                        text:       "CCDA St. Lucy Food (SLP) Project " . $reportType,
-                        metrics:    Type1FontMetrics::helveticaBold(),
-                        fontSize:   16,
-                        maxWidth:   451,
-                        lineHeight: 22,
-                        align:      TextAlign::Center,
+        ->info((new PdfDocumentInfo())
+            ->title($reportName)
+            ->author('SLP Website')
+        );
+
+    // Generate a page for each chunk.
+    foreach ($rowChunks as $chunkIndex => $chunk) {
+
+        $document->page(
+            function (PdfPageBuilder $page) use (
+                $reportType,
+                $reportData,
+                $chunk,
+                $chunkIndex
+            ): void {
+
+                $page
+                    ->size(...PdfPageSize::LETTER)
+                    ->useType1Font('F1', 'Helvetica')
+                    ->useType1Font('F2', 'Helvetica-Bold')
+                    ->content(
+                        function (PdfContentStreamBuilder $s) use (
+                            $reportType,
+                            $reportData,
+                            $chunk,
+                            $chunkIndex
+                        ): void {
+
+                            // Report title.
+                            $box = TextBox::create(
+                                text: "CCDA St. Lucy Food (SLP) Project " . $reportType,
+                                metrics: Type1FontMetrics::helveticaBold(),
+                                fontSize: 16,
+                                maxWidth: 451,
+                                lineHeight: 22,
+                                align: TextAlign::Center,
+                            );
+
+                            $s->drawTextBox(
+                                $box,
+                                fontName: 'F2',
+                                x: 72,
+                                y: 720
+                            );
+
+                            $yAfter = 720 - $box->getHeight();
+
+                            // Report date range.
+                            if (
+                                array_key_exists('from-date', $reportData) &&
+                                array_key_exists('to-date', $reportData)
+                            ) {
+
+                                $box = TextBox::create(
+                                    text: "From: " . $reportData['from-date'] .
+                                          " To: " . $reportData['to-date'],
+                                    metrics: Type1FontMetrics::helvetica(),
+                                    fontSize: 10,
+                                    maxWidth: 451,
+                                    lineHeight: 14,
+                                    align: TextAlign::Center,
+                                );
+
+                                $s->drawTextBox(
+                                    $box,
+                                    fontName: 'F1',
+                                    x: 72,
+                                    y: $yAfter
+                                );
+
+                                $yAfter -= $box->getHeight();
+                            }
+
+                            // Indicate the page number.
+                            $pageNumber = $chunkIndex + 1;
+
+                            $pageBox = TextBox::create(
+                                text: "Page " . $pageNumber,
+                                metrics: Type1FontMetrics::helvetica(),
+                                fontSize: 9,
+                                maxWidth: 451,
+                                lineHeight: 12,
+                                align: TextAlign::Right,
+                            );
+
+                            $s->drawTextBox(
+                                $pageBox,
+                                fontName: 'F1',
+                                x: 72,
+                                y: 40
+                            );
+
+                            // Generate the table for this chunk.
+                            drawDynamicTable(
+                                $s,
+                                $chunk,
+                                72,
+                                $yAfter,
+                                468
+                            );
+                        }
                     );
-                    $s->drawTextBox($box, fontName: 'F2', x: 72, y: 720);
-                    $yAfter = 720 - $box->getHeight();
+            }
+        );
+    }
 
-                    if (array_key_exists('from-date', $reportData) && array_key_exists('to-date', $reportData)) {
-                        
-                        $box = TextBox::create(
-                            text:       "From: " . $reportData['from-date'] . " To: " . $reportData['to-date'],
-                            metrics:    Type1FontMetrics::helvetica(),
-                            fontSize:   10,
-                            maxWidth:   451,
-                            lineHeight: 14,
-                            align:      TextAlign::Center,
-                        );
-                        $s->drawTextBox($box, fontName: 'F1', x: 72, y: $yAfter);
-                        $yAfter -= $box->getHeight();
-                    }
+    $document = $document->build();
 
-                    $tableBottom = drawDynamicTable(
-                        $s,
-                        $reportData['rows'],
-                        72,         // X coordinate
-                        $yAfter,    // Starting Y coordinate (top of table)
-                        468         // Total table width
-                    );
-                });
-        })
-        ->build();
-
-    // $output = new PdfMemoryOutput();
-    // (new PdfDocumentSerializer($output))->writeDocument($document);
-
-    // Use forward slashes so the path works on Mac/Linux as well as Windows
-    $path = 'pdfs/'.$reportId.'-'.$reportName.'.pdf';
+    // Save the PDF.
+    $path = 'pdfs/'.$reportName.'.pdf';
 
     $savePath = __DIR__.'/../'.$path;
-    $savePath = realpath($savePath) ?: $savePath; // Resolve the absolute path, or use the original if it fails
+    $savePath = realpath($savePath) ?: $savePath;
 
     $webRoot = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
     $webRoot = str_replace('createReports.php', '', $webRoot);
     $webPath = $webRoot.$path;
 
-    // Create the pdfs folder if it doesn't exist yet
     if (!is_dir(dirname($savePath))) {
         mkdir(dirname($savePath), 0755, true);
     }
 
     $output = new PdfFileOutput($savePath);
+
     (new PdfDocumentSerializer($output))->writeDocument($document);
 
     return $webPath;

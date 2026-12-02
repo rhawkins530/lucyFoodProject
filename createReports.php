@@ -113,14 +113,19 @@
     $inventoryReportRows = null;
     if (in_array($reportType, $inventoryReportTypes, true)) {
         $inventoryReportRows = [];
+        $totalWeight = 0;
         foreach (getAllInventoryItems() as $inventoryItem) {
             $index = count($inventoryReportRows);
+
+            $itemWeight = (float) $inventoryItem->getCurrentQuantity(); // Once average weight per item is known, multiply by that here instead of just using quantity
+            $totalWeight += $itemWeight;
+
             $inventoryReportRows[] = [
                 'category' => $inventoryItem->getCategoryName(),
-                'location' => $postedValue($index, 'location'),
-                'container' => $postedValue($index, 'container'),
-                'status' => $postedValue($index, 'status'),
-                'weight' => $postedValue($index, 'weight')
+                'location' => $inventoryItem->getLocation(),
+                //'container' => $postedValue($index, 'container'),
+                //'status' => $postedValue($index, 'status'),
+                'weight' => $itemWeight
             ];
         }
     }
@@ -579,8 +584,8 @@
                     <tr>
                         <th>Category</th>
                         <th>Location</th>
-                        <th>Container</th>
-                        <th>Status</th>
+                        <!-- <th>Container</th> -->
+                        <!-- <th>Status</th> -->
                         <th>Weight</th>
                     </tr>
                 </thead>
@@ -589,7 +594,7 @@
                     <tr>
                         <td><?= htmlspecialchars($row['category']) ?></td>
                         <input type="hidden" name="rows[<?= $index ?>][category]" value="<?= htmlspecialchars($row['category']) ?>">
-                        <?php foreach (['location' => 'Location', 'container' => 'Container', 'status' => 'Status'] as $field => $label): ?>
+                        <?php foreach (['location' => 'Location'] as $field => $label): ?>
                         <td>
                             <select name="rows[<?= $index ?>][<?= $field ?>]" class="report-input"
                                     aria-label="<?= htmlspecialchars($row['category'] . ' ' . $label) ?>">
