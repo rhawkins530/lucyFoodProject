@@ -4,17 +4,25 @@ include_once('dbinfo.php');
 include_once(dirname(__FILE__).'/../domain/InventoryItem.php');
 include_once(dirname(__FILE__).'/dbNotifications.php');
 
+<<<<<<< Updated upstream
 function addInventoryItem($categoryId, $categoryName, $quantity, $minimum = 0, $allocated = 0) {
+=======
+function addInventoryItem($categoryId, $quantity, $allocated, $location) {
+>>>>>>> Stashed changes
     $con = connect();
     $categoryId   = (int)$categoryId;
     $quantity     = (int)$quantity;
-    $minimum      = (int)$minimum;
     $allocated    = (int)$allocated;
-    $categoryName = mysqli_real_escape_string($con, $categoryName);
+    $location     = $location; 
 
     $query = "INSERT INTO dbinventory
+<<<<<<< Updated upstream
                 (item_category_id, category_name, current_quantity, minimum_quantity, allocated_quantity)
             VALUES ($categoryId, '$categoryName', $quantity, $minimum, $allocated)";
+=======
+                (item_category_id, current_quantity, allocated_quantity)
+            VALUES ($categoryId, $quantity, $allocated, $location)";
+>>>>>>> Stashed changes
     $ok = mysqli_query($con, $query);
     mysqli_close($con);
     return $ok;
@@ -44,45 +52,6 @@ function getInventoryIdByCategory($categoryId) {
 }
 
 /*
-    Add a new item
-*/
-function addCategory($name, $minimum, $allocated) {
-    $con=connect();
-    mysqli_query($con,'INSERT INTO dbinventory (category_name, current_quantity, minimum_quantity, allocated_quantity) VALUES("' .
-            $name . '", 
-            0 ,"' . 
-            $minimum . '","' . 
-            $allocated . '");');
-    
-    $id = mysqli_insert_id($con);
-    mysqli_close($con);
-    
-    return $id;
-}
-
-/*
-    get item category name
-*/
-function getCategoryName($id) {
-    $con = connect();
-    $query = "SELECT category_name FROM dbinventory WHERE id = $id";
-    $result = mysqli_query($con, $query);
-    $row = mysqli_fetch_assoc($result);
-    mysqli_close($con);
-    return $row['category_name'];
-}
-
-/*
-    set item category name
-*/
-function setCategoryName($id, $name) {
-    $con = connect();
-    mysqli_query($con, "UPDATE dbinventory SET category_name = '" . $name . "' WHERE id = $id");
-    mysqli_close($con);
-    return;
-}
-
-/*
     get a row per id
 */
 function getItem($id) {
@@ -90,7 +59,7 @@ function getItem($id) {
     $query = "SELECT * FROM dbinventory WHERE id = $id";
     $result = mysqli_query($con, $query);
     $row  = mysqli_fetch_assoc($result);
-    $inventoryItem = new InventoryItem($row['id'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
+    $inventoryItem = new InventoryItem($row['id'], $row['item_category_id'], $row['current_quantity'], $row['allocated_quantity'], $row['location']);
     mysqli_close($con);
     return $inventoryItem;
 }
@@ -107,7 +76,7 @@ function getItemByName($name) {
         return false;
     }
     $row  = mysqli_fetch_assoc($result);
-    $inventoryItem = new InventoryItem($row['id'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
+    $inventoryItem = new InventoryItem($row['id'], $row['item_category_id'], $row['current_quantity'], $row['allocated_quantity'], $row['location']);
     mysqli_close($con);
     return $inventoryItem;
 }
@@ -131,12 +100,11 @@ function getInventoryQuantity($id) {
  * Add inventory to a specific location.
  * Each category has a separate inventory record for Main and Annex.
  */
-function changeInventoryQuantityByLocation($categoryId, $categoryName, $quantity, $location) {
+function changeInventoryQuantityByLocation($categoryId, $quantity, $location) {
     $con = connect();
 
     $categoryId = (int)$categoryId;
     $quantity = (int)$quantity;
-    $categoryName = trim($categoryName);
 
     if (!in_array($location, ['Main', 'Annex'], true)) {
         mysqli_close($con);
@@ -167,26 +135,12 @@ function changeInventoryQuantityByLocation($categoryId, $categoryName, $quantity
 
     // Create a new inventory record if this category
     // does not already exist at the selected location.
-    $stmt = mysqli_prepare(
-        $con,
-        "INSERT INTO dbinventory
-         (item_category_id, category_name, current_quantity,
-          minimum_quantity, allocated_quantity, location)
-         VALUES (?, ?, ?, 0, 0, ?)"
-    );
+    $query = "INSERT INTO dbinventory
+         (item_category_id, current_quantity, allocated_quantity, location)
+         VALUES ($categoryId, $quantity, 0, '$location')";
 
-    mysqli_stmt_bind_param(
-        $stmt,
-        "isis",
-        $categoryId,
-        $categoryName,
-        $quantity,
-        $location
-    );
 
-    $success = mysqli_stmt_execute($stmt);
-
-    mysqli_stmt_close($stmt);
+    $success = mysqli_query($con, $query);
     mysqli_close($con);
 
     return $success;
@@ -227,7 +181,7 @@ function setInventoryQuantity($id, $quantity) {
 function getStockLevel($id) {
     $con = connect();
     $id = (int)$id;
-    $result = mysqli_query($con, "SELECT category_name, current_quantity, minimum_quantity FROM dbinventory WHERE id = $id");
+    $result = mysqli_query($con, "SELECT current_quantity FROM dbinventory WHERE id = $id");
     $row = mysqli_fetch_assoc($result);
     mysqli_close($con);
     return $row ?: null;
@@ -255,33 +209,6 @@ function updateLowStockNotifications($id, $before) {
     else if ($wasLow && !$isLow) {
         deleteNotifications('low_stock', $id);
     }
-}
-
-/*
- * get minimum quantity for the inventory item with the given id
- */
-
-function getMinimumQuantity($id) {
-    $con = connect();
-    $query = "SELECT minimum_quantity FROM dbinventory WHERE id = $id";
-    $result = mysqli_query($con, $query);
-    $row = mysqli_fetch_assoc($result);
-    mysqli_close($con);
-    return $row['minimum_quantity'];
-}
-
-
-/*
- * set minimum quantity for the inventory item with the given id
- */
-
-function setMinimumQuantity($id, $quantity) {
-    $before = getStockLevel($id);
-    $con = connect();
-    mysqli_query($con, "UPDATE dbinventory SET minimum_quantity = $quantity WHERE id = $id");
-    mysqli_close($con);
-    updateLowStockNotifications($id, $before);
-    return true;
 }
 
 /*
@@ -329,7 +256,11 @@ function getAllInventoryItems() {
     $result = mysqli_query($con, $query);
     $inventoryItems = array();
     while ($row = mysqli_fetch_assoc($result)) {
+<<<<<<< Updated upstream
         $inventoryItem = new InventoryItem($row['id'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
+=======
+        $inventoryItem = new InventoryItem($row['id'], $row['item_category_id'], $row['current_quantity'], $row['allocated_quantity'], $row['location']);
+>>>>>>> Stashed changes
         $inventoryItems[] = $inventoryItem;
     }
     mysqli_close($con);
@@ -342,7 +273,7 @@ function getAllInventoryItems() {
 
 function getAllInventoryItemsSorted($sqlOrder, $sqlDirection = 'ASC') {
 
-    $allowed_orders = array('id', 'item_category_id', 'category_name', 'current_quantity', 'minimum_quantity', 'allocated_quantity', "current_quantity - allocated_quantity");
+    $allowed_orders = array('id', 'item_category_id', 'current_quantity', 'allocated_quantity', "current_quantity - allocated_quantity");
     if (!in_array($sqlOrder, $allowed_orders)) {
         throw new Exception("Invalid order parameter");
     }
@@ -357,7 +288,7 @@ function getAllInventoryItemsSorted($sqlOrder, $sqlDirection = 'ASC') {
     $result = mysqli_query($con, $query);
     $inventoryItems = array();
     while ($row = mysqli_fetch_assoc($result)) {
-        $inventoryItem = new InventoryItem($row['id'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
+        $inventoryItem = new InventoryItem($row['id'], $row['item_category_id'], $row['current_quantity'], $row['allocated_quantity'], $row['location']);
         $inventoryItems[] = $inventoryItem;
     }
     mysqli_close($con);
@@ -374,7 +305,7 @@ function getInventoryItemsUnderMinimum() {
     $result = mysqli_query($con, $query);
     $inventoryItems = array();
     while ($row = mysqli_fetch_assoc($result)) {
-        $inventoryItem = new InventoryItem($row['id'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
+        $inventoryItem = new InventoryItem($row['id'], $row['item_category_id'], $row['current_quantity'], $row['allocated_quantity'], $row['location']);
         $inventoryItems[] = $inventoryItem;
     }
     mysqli_close($con);

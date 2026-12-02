@@ -390,20 +390,25 @@ $unsorted_inventories = getAllUnsortedInventories();
                                 <tr>
                                     <th data-sort-type="text" aria-sort="none"><button class="sort-button" type="button">Item Name <span aria-hidden="true">⇅</span></button></th>
                                     <th data-sort-type="number" aria-sort="none"><button class="sort-button" type="button">Total Boxes <span aria-hidden="true">⇅</span></button></th>
+                                    <th data-sort-type="number" aria-sort="none"><button class="sort-button" type="button">Minimum Quantity <span aria-hidden="true">⇅</span></button></th>
                                     <th data-sort-type="number" aria-sort="none"><button class="sort-button" type="button">Allocated Items <span aria-hidden="true">⇅</span></button></th>
                                     <th data-sort-type="number" aria-sort="none"><button class="sort-button" type="button">Over Allocated <span aria-hidden="true">⇅</span></button></th>
-                                    <th data-sort-type="number" aria-sort="none"><button class="sort-button" type="button">Minimum Quantity <span aria-hidden="true">⇅</span></button></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php if (count($items) > 0): ?>
                                     <?php foreach ($items as $item): ?>
                                         <tr>
+<<<<<<< Updated upstream
                                             <td><?= htmlspecialchars($item->getCategoryName()) ?></td>
+=======
+                                            <td><?= htmlspecialchars(getCategoryName($item->getItemCategoryId())) ?></td>
+                                            <td><?= htmlspecialchars($item->getLocation()) ?></td>
+>>>>>>> Stashed changes
                                             <td><?= htmlspecialchars($item->getCurrentQuantity()) ?></td>
+                                            <td><?= htmlspecialchars(getCategory($item->getItemCategoryId())->getMinimum()) ?></td>
                                             <td><?= htmlspecialchars($item->getAllocatedQuantity()) ?></td>
                                             <td data-sort-value="<?= $item->getAllocatedQuantity() > $item->getCurrentQuantity() ? '1' : '0' ?>"><?= $item->getAllocatedQuantity() > $item->getCurrentQuantity() ? '✓' : '' ?></td>
-                                            <td><?= htmlspecialchars($item->getMinimumQuantity()) ?></td>
                                         </tr>
                                     <?php endforeach; ?>
                                 <?php else: ?>
