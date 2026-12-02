@@ -6,6 +6,8 @@
     session_cache_expire(30);
     session_start();
 
+    require_once('include/auth.php');
+
     date_default_timezone_set("America/New_York");
 
     require_once('permissions.php');

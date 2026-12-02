@@ -1,8 +1,12 @@
 <?php
     session_cache_expire(30);
     session_start();
+    
+    require_once('include/auth.php');
+
     ini_set("display_errors",1);
     error_reporting(E_ALL);
+    
     //$loggedIn = false;
     $accessLevel =  $_SESSION['access_level'];
     /*$userID = null;
@@ -20,7 +24,7 @@
     }*/
 
     // Is user authorized to view this page?
-    if ($accessLevel < 2) {
+    if ($accessLevel < 1) {
         header('Location: index.php');
         die();
     }

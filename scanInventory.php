@@ -7,6 +7,8 @@
 session_cache_expire(30);
 session_start();
 
+require_once('include/auth.php');
+
 // Keep PHP warnings/notices out of AJAX JSON responses; errors remain in the server log.
 ini_set('display_errors', '0');
 error_reporting(E_ALL);

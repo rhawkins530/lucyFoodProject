@@ -2,6 +2,8 @@
 session_cache_expire(30);
 session_start();
 
+require_once('include/auth.php');
+
 $loggedIn = isset($_SESSION['_id']);
 $accessLevel = $_SESSION['access_level'] ?? 0;
 $userID = $_SESSION['_id'] ?? null;
