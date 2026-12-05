@@ -24,7 +24,7 @@ $LOCATIONS = ['Main', 'Annex'];
  * Load categories from the category database functions.
  * These populate both the Sorted dropdown and Unsorted checklist.
  */
-$categories = get_all_ItemCategory();
+$categories = getCategories();
 
 if (isset($_POST['food-status'])) {
     $foodStatus = $_POST['food-status'];
@@ -90,7 +90,6 @@ if (isset($_POST['food-status'])) {
             // Update or create inventory for the selected location.
             if (!changeInventoryQuantityByLocation(
                 (int)$catId,
-                $categoryName,
                 (int)$qty,
                 $location
             )) {

@@ -265,7 +265,6 @@
             <?php 
                 require_once('database/dbItemCategory.php');
                 require_once('database/dbInventory.php');
-                /* display table of Item Categories with a given status (Active/Inactive/Deleted) */
                 
                     echo '
                     <div class="report-section">
@@ -281,15 +280,15 @@
                                 </thead>
                                 <tbody> ';
                             
-                                $items = getAllInventoryItems();
+                                $items = getCategories();
                                 foreach ($items as $item) {
-                                        $name = $item->getCategoryName();
-                                        $minimum = $item->getMinimumQuantity();
-                                        $allocated = $item->getAllocatedQuantity();
+                                        $name = $item->getName();
+                                        $minimum = $item->getMinimum();
+                                        $average_weight = $item->getAverageWeight();
                                         echo '
                                             <td>' . $name . '</td>
                                             <td>' . $minimum . '</td>
-                                            <td>' . $allocated . '</td>';
+                                            <td>' . $average_weight . '</td>';
                                         echo ' 
                                             <td><a href="viewModifyItemCategory.php?id=' . $item->getId() . '" class="text-blue-700 underline"><button class="modify-btn">Modify</button></a>
                                         </tr>';

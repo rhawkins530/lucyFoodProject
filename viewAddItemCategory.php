@@ -21,7 +21,7 @@
 
     require_once('database/dbinfo.php');
     require_once('database/dbPersons.php');
-    require_once('database/dbInventory.php');
+    require_once('database/dbItemCategory.php');
     $con = connect();
 
     //New Categorys
@@ -36,7 +36,7 @@
                     $minimum = +$_POST["minimum"];
                 }
                 catch(TypeError  $e){
-                    $minimum = " ";
+                    $minimum = 0;
                 }
 
                 /* check for errors */
@@ -50,22 +50,22 @@
             else{
                 $errors[] = 'Minimum boxes cannot be empty';
             }
-            if(isset($_POST["allocated"])){
+            if(isset($_POST["average"])){
 
                 /* try to convert items per box to a number. If it cannot convert, leave it as a string */
                 try{
-                    $allocated = +$_POST["allocated"];
+                    $average = +$_POST["average"];
                 }
                 catch(TypeError  $e){
-                    $allocated = " ";
+                    $average = 0;
                 }
 
                 /* check for errors */
-                if(!is_int($allocated)){
-                    $errors[] = 'Allocated boxes must be in whole numbers';
+                if(!is_int($average)){
+                    $errors[] = 'Average weight must be in whole numbers';
                 }
-                else if($allocated < 0){
-                    $errors[] = 'Allocated boxes cannot be negative';
+                else if($average < 0){
+                    $errors[] = 'Average weight cannot be negative';
                 }
             }
             else{
@@ -73,12 +73,12 @@
             }
 
             if(empty($errors)){
-                $existing_item = getItemByName($name);
+                $existing_item = getCategoryByName($name);
                 if ($existing_item) {
                     $errors[] = "Category already exists";
 
                 } else {
-                    addCategory($name, $minimum, $allocated);
+                    addCategory($name, $minimum, $average);
 
                     header("Location: viewItemCategories.php");
                     exit();
@@ -215,8 +215,8 @@
                             <input type="number" name="minimum" min="0" value="0" required>
                         </div>
                         <div>
-                            <label>Allocated:</label><br>
-                            <input type="number" name="allocated" min="0" value="0" required>
+                            <label>Average weight:</label><br>
+                            <input type="number" name="average" min="0" value="0" required>
                         </div>
                         <div>
                             <input type="submit" name="add_category" value="Add Category" class="generate-btn">

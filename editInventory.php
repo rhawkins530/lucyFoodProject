@@ -244,13 +244,15 @@
                 <thead>
                     <tr>
                         <th>Item Name</th>
+                        <th>Location</th>
                         <th>Total Boxes</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php foreach($items as $item): ?>
                         <tr>
-                            <td><?= htmlspecialchars($item->getCategoryName()) ?></td>
+                            <td><?= htmlspecialchars(getCategoryName($item->getItemCategoryId())) ?></td>
+                            <td><?= htmlspecialchars($item->getLocation()) ?></td>
 
                             <!-- Total Boxes Input -->
                             <td>
