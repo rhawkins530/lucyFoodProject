@@ -120,7 +120,7 @@ function changeInventoryQuantityByLocation($categoryId, $quantity, $location) {
     if ($row) {
         $inventoryId = (int)$row['id'];
         mysqli_close($con);
-
+        
         // Update only this location's inventory record.
         return changeInventoryQuantity($inventoryId, $quantity);
     }
@@ -133,9 +133,10 @@ function changeInventoryQuantityByLocation($categoryId, $quantity, $location) {
 
 
     $success = mysqli_query($con, $query);
+    $newId = mysqli_insert_id($con);
     mysqli_close($con);
 
-    return $success;
+    return $newId;
 }
 
 
@@ -149,7 +150,7 @@ function changeInventoryQuantity($id, $quantity) {
     mysqli_query($con, "UPDATE dbinventory SET current_quantity = current_quantity + $quantity WHERE id = $id");
     mysqli_close($con);
     updateLowStockNotifications($id, $before);
-    return true;
+    return $id;
 }
 
 /*

@@ -58,9 +58,9 @@
                     continue;
                 }
                 if($item->getCurrentQuantity() != $newQty) {
-
+                    $location = $item->getLocation();
                     $change_amount = $newQty - $item->getCurrentQuantity();
-                    addHistory($item->getId(), $change_amount, $_SESSION['_personId']);
+                    addHistory($item->getId(), $change_amount, $_SESSION['_personId'], $location);
                     setInventoryQuantity($item->getId(), $newQty);
                 }
             }

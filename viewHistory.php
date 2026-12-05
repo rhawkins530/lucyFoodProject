@@ -4,6 +4,11 @@
 
     require_once('include/auth.php');
 
+    $recordsPerPage = 10;
+    $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+    if ($page < 1) $page = 1;
+    $offset = ($page - 1) * $recordsPerPage;
+
     $loggedIn = false;
     $accessLevel = 0;
     $userID = null;
@@ -29,7 +34,8 @@
         $itemId = $item->getInventoryId();
         $itemChngAmnt = $item->getChangeAmount();
         $difference = getInventoryQuantity($itemId) - $itemChngAmnt;
-        setInventoryQuantity($itemId, $difference);
+        if($difference < 0) setInventoryQuantity($itemId, 0);
+        else setInventoryQuantity($itemId, $difference);
         revertHistory($id);
         header('Location: viewHistory.php');
     }
@@ -274,6 +280,36 @@
             background-color: var(--secondary-accent-color);
             border: solid 3px var(--accent-color);
         }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .pagination a,
+        .pagination .current-page {
+            padding: 0.5rem 0.9rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .pagination a {
+            background-color: var(--main-color);
+            color: var(--button-font-color);
+        }
+        
+        .pagination a:hover {
+            background-color: var(--secondary-accent-color);
+        }
+        
+        .pagination .current-page {
+            background-color: var(--accent-color);
+            color: var(--button-font-color);
+        }
     </style>
 </head>
 <pageheader>
@@ -303,6 +339,7 @@
                                 <thead>
                                     <tr>
                                         <th>Item</th>
+                                        <th>Location</th>
                                         <th>Amount Changed</th>
                                         <th>Date</th>
                                         <th>Actions</th>
@@ -311,24 +348,49 @@
                                 <tbody> ';
                             
                                 $history = getAllHistoryItems();
-                                if($history){
-                                foreach ($history as $item) {
-                                        $name = getItem($item->getInventoryId())->getCategoryName();
+                                if ($history) {
+                                    $totalRecords = count($history);
+                                    $totalPages = ceil($totalRecords / $recordsPerPage);
+                                    $history = array_slice($history, $offset, $recordsPerPage);
+
+                                    foreach ($history as $item) {
+                                        $name = getCategory(getItem($item->getInventoryId())->getItemCategoryId())->getName();
                                         $amount = $item->getChangeAmount();
                                         $date = $item->getChangeDate();
+                                        $location = $item->getLocation();
                                         echo '
                                             <td>' . $name . '</td>
+                                            <td>' . $location . '</td>
                                             <td>' . $amount . '</td>
                                             <td>' . $date . '</td>';
                                         echo ' 
                                             <td><a href="viewHistory.php?revertId=' . $item->getId() . '" class="text-blue-700 underline"><button class="modify-btn">Revert</button></a>
                                         </tr>';
-                                }}
+                                }
+                                }
                                 else echo "Nothing to log yet.";
 
                     echo '
                                 </tbody>
                             </table>
+                            <div class="pagination">';
+                                    if ($page > 1) {
+                                        echo '<a href="viewHistory.php?page=' . ($page - 1) . '">Previous</a>';
+                                    }
+
+                                    for ($i = 1; $i <= $totalPages; $i++) {
+                                        if ($i == $page) {
+                                            echo '<span class="current-page">' . $i . '</span>';
+                                        } else {
+                                            echo '<a href="viewHistory.php?page=' . $i . '">' . $i . '</a>';
+                                        }
+                                    }
+
+                                    if ($page < $totalPages) {
+                                        echo '<a href="viewHistory.php?page=' . ($page + 1) . '">Next</a>';
+                                    }
+
+                                    echo '</div>
                         </div>
                     </div>';
                 }
@@ -351,8 +413,13 @@
                                 <tbody> ';
                             
                                 $history = getAllUnsortedHistoryItems();
-                                if($history){
-                                foreach ($history as $item) {
+                                if ($history) {
+                                    $totalRecords = count($history);
+                                    $totalPages = ceil($totalRecords / $recordsPerPage);
+
+                                    $history = array_slice($history, $offset, $recordsPerPage);
+
+                                    foreach ($history as $item) {
                                         $id = getUnsortedInventoryById($item->getUnsortedId())->getId();
                                         $crate = getUnsortedInventoryById($item->getUnsortedId())->getCrateType();
                                         $amount = $item->getChangeAmount();
@@ -365,12 +432,33 @@
                                         echo ' 
                                             <td><a href="viewHistory.php?unsorted=1&revertId=' . $item->getId() . '" class="text-blue-700 underline"><button class="modify-btn">Revert</button></a>
                                         </tr>';
-                                }}
-                                else echo "Nothing to log yet.";
+                                }
+                                }
+                                else {$totalPages= 0; 
+                                echo "Nothing to log yet.";}
 
                     echo '
                                 </tbody>
+
                             </table>
+                            <div class="pagination">';
+                                    if ($page > 1) {
+                                        echo '<a href="viewHistory.php?unsorted=1&page=' . ($page - 1) . '">Previous</a>';
+                                    }
+                                                    
+                                    for ($i = 1; $i <= $totalPages; $i++) {
+                                        if ($i == $page) {
+                                            echo '<span class="current-page">' . $i . '</span>';
+                                        } else {
+                                            echo '<a href="viewHistory.php?unsorted=1&page=' . $i . '">' . $i . '</a>';
+                                        }
+                                    }
+                                                    
+                                    if ($page < $totalPages) {
+                                        echo '<a href="viewHistory.php?unsorted=1&page=' . ($page + 1) . '">Next</a>';
+                                    }
+                                                    
+                                    echo '</div>
                         </div>
                     </div>';
                 }

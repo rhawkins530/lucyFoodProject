@@ -85,18 +85,12 @@ if (isset($_POST['food-status'])) {
             // Preserve existing inventory history functionality.
             $personId = $_SESSION['_personId'] ?? $userID;
 
-            addHistory((int)$catId, (int)$qty, $personId);
-
-            // Update or create inventory for the selected location.
-            if (!changeInventoryQuantityByLocation(
+            $invId = changeInventoryQuantityByLocation(
                 (int)$catId,
                 (int)$qty,
                 $location
-            )) {
-                throw new InvalidArgumentException(
-                    'Could not save the inventory quantity.'
-                );
-            }
+            );
+            addHistory((int)$invId, (int)$qty, $personId, $location);
 
         } elseif ($foodStatus === 'Unsorted') {
 
