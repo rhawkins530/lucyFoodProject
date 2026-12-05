@@ -29,12 +29,12 @@
     }
     
     require_once('include/input-validation.php');
-    require_once('database/dbInventory.php');
+    require_once('database/dbItemCategory.php');
     require_once('database/dbPalletCounts.php');
     require_once('database/dbShoppingCount.php');
 
     // Does the category exist?
-    $item = getItem($_GET['id']);
+    $item = getCategory($_GET['id']);
     if (!$item) {
         echo "That Category does not exist";
         die();
@@ -56,7 +56,7 @@
             /* check that Name is set */
             if(isset($_POST["name"])){
                 $name = $_POST["name"];
-                if($item->getCategoryName() != $name && getItemByName($name)){
+                if($item->getName() != $name && getCategoryByName($name)){
                     $errors[] = "Category name already exists";
                 }
             }
@@ -72,21 +72,21 @@
             if($_POST["minimum"] < 0){
                     $errors[] = 'Minimum boxes cannot be negative';
                 }
-            if(isset($_POST["allocated"])){
-                $allocated = $_POST["allocated"];
+            if(isset($_POST["average"])){
+                $average = $_POST["average"];
             }
             else{
-                $errors[] = 'Allocated boxes is required';
+                $errors[] = 'Average weight is required';
             }
-            if($_POST["allocated"] < 0){
-                    $errors[] = 'Allocated boxes cannot be negative';
+            if($_POST["average"] < 0){
+                    $errors[] = 'Average weight cannot be negative';
                 }
             
             
             if(empty($errors)){
                 setCategoryName($item->getId(), $name);
                 setMinimumQuantity($item->getId(), $minimum);
-                setAllocatedQuantity($item->getId(), $allocated);
+                setAverageWeight($item->getId(), $average);
                 header('Location: viewItemCategories.php');
             }
         }
@@ -412,7 +412,7 @@
                                     <tr>
                                         <td class="modify-table-label"><label class="updateInv-label" for="name">Name: </label></td>
                                         <td class="modify-table-input"><input type="text" class="updateInv-qty" 
-                                                value="<?php echo(getCategoryName($item->getId()))?>"
+                                                value="<?php echo($item->getName())?>"
                                                 name="name"
                                                 required>
                                         </td>
@@ -420,16 +420,16 @@
                                     <tr>
                                         <td class="modify-table-label"><label class="updateInv-label" for="minimum">Minimum boxes: </label></td>
                                         <td class="modify-table-input"><input type="number" class="updateInv-qty" 
-                                                value="<?php echo(getMinimumQuantity($item->getId()))?>"
+                                                value="<?php echo($item->getMinimum())?>"
                                                 name="minimum"
                                                 required>
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td class="modify-table-label"><label class="updateInv-label" for="allocated">Allocated boxes: </label></td>
+                                        <td class="modify-table-label"><label class="updateInv-label" for="average">Average weight: </label></td>
                                         <td class="modify-table-input"><input type="number" class="updateInv-qty" 
-                                                value="<?php echo(getAllocatedQuantity($item->getId()))?>"
-                                                name="allocated"
+                                                value="<?php echo($item->getAverageWeight())?>"
+                                                name="average"
                                                 required>
                                         </td>
                                     </tr>

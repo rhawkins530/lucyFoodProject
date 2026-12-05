@@ -58,9 +58,9 @@
                     continue;
                 }
                 if($item->getCurrentQuantity() != $newQty) {
-
+                    $location = $item->getLocation();
                     $change_amount = $newQty - $item->getCurrentQuantity();
-                    addHistory($item->getId(), $change_amount, $_SESSION['_personId']);
+                    addHistory($item->getId(), $change_amount, $_SESSION['_personId'], $location);
                     setInventoryQuantity($item->getId(), $newQty);
                 }
             }
@@ -244,13 +244,15 @@
                 <thead>
                     <tr>
                         <th>Item Name</th>
+                        <th>Location</th>
                         <th>Total Boxes</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php foreach($items as $item): ?>
                         <tr>
-                            <td><?= htmlspecialchars($item->getCategoryName()) ?></td>
+                            <td><?= htmlspecialchars(getCategoryName($item->getItemCategoryId())) ?></td>
+                            <td><?= htmlspecialchars($item->getLocation()) ?></td>
 
                             <!-- Total Boxes Input -->
                             <td>

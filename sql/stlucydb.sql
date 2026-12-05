@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost
--- Generation Time: Dec 02, 2026 at 07:25 AM
--- Server version: 10.4.28-MariaDB
--- PHP Version: 8.2.4
+-- Host: 127.0.0.1
+-- Generation Time: Dec 06, 2026 at 12:15 AM
+-- Server version: 10.11.19-MariaDB
+-- PHP Version: 8.5.13
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -1759,9 +1759,7 @@ CREATE TABLE `dbinventory` (
   `id` int(11) NOT NULL,
   `location` varchar(50) NOT NULL DEFAULT 'Main',
   `item_category_id` int(11) NOT NULL,
-  `category_name` varchar(100) NOT NULL,
   `current_quantity` int(11) NOT NULL,
-  `minimum_quantity` int(11) NOT NULL,
   `allocated_quantity` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -1769,50 +1767,51 @@ CREATE TABLE `dbinventory` (
 -- Dumping data for table `dbinventory`
 --
 
-INSERT INTO `dbinventory` (`id`, `location`, `item_category_id`, `category_name`, `current_quantity`, `minimum_quantity`, `allocated_quantity`) VALUES
-(1, 'Main', 1, 'Cereal/Oatmeal', 16, 6, 20),
-(2, 'Main', 2, 'Cooking Oil', 2, 9, 4),
-(3, 'Main', 3, 'Peanut Butter', 3, 1, 23),
-(4, 'Main', 4, 'Jelly', 25, 4, 24),
-(5, 'Main', 5, 'Dried Pasta', 35, 4, 35),
-(6, 'Main', 6, 'Pasta Sauce', 34, 10, 10),
-(7, 'Main', 7, 'Canned Chicken', 3, 10, 30),
-(8, 'Main', 8, 'Canned Tuna', 4, 9, 16),
-(9, 'Main', 9, 'Condiments', 9, 10, 32),
-(10, 'Main', 10, 'Green Beans', 28, 2, 38),
-(11, 'Main', 11, 'Corn', 6, 10, 39),
-(12, 'Main', 12, 'Mixed Vegetables', 27, 1, 32),
-(13, 'Main', 13, 'Baked Beans', 4, 10, 27),
-(14, 'Main', 14, 'Canned/Dried Beans', 17, 10, 38),
-(15, 'Main', 15, 'Canned Fruit Mixed', 18, 7, 15),
-(16, 'Main', 16, 'Canned Peaches', 27, 6, 2),
-(17, 'Main', 17, 'Canned Pasta', 38, 3, 1),
-(18, 'Main', 18, 'Carrots', 36, 6, 15),
-(19, 'Main', 19, 'Peas', 34, 1, 24),
-(20, 'Main', 20, 'Ramen', 29, 6, 22),
-(21, 'Main', 21, 'Milk (Shelf-Stable)', 28, 10, 22),
-(22, 'Main', 22, 'Diced Tomatoes', 17, 2, 35),
-(23, 'Main', 23, 'Rice (Bags)', 18, 5, 37),
-(24, 'Main', 24, 'Masa Flour', 32, 10, 28),
-(25, 'Main', 25, 'White Flour', 37, 6, 23),
-(26, 'Main', 26, 'Soup', 23, 2, 0),
-(27, 'Main', 27, 'Juice', 37, 9, 26),
-(28, 'Main', 28, 'Baking Goods', 44, 8, 9),
-(29, 'Main', 29, 'Macaroni and Cheese', 28, 8, 26),
-(32, 'Main', 0, 'test', 0, 0, 0),
-(33, 'Main', 30, 'Meal Helpers', 6, 0, 0),
-(34, 'Main', 31, 'Dark Beans', 5, 0, 0),
-(35, 'Main', 32, 'Snacks/Cookies', 0, 0, 0),
-(36, 'Main', 33, 'Canned Meat', 0, 0, 0),
-(37, 'Main', 34, 'Vegetable', -3, 0, 0),
-(38, 'Main', 35, 'Tomato Product', 0, 0, 0),
-(39, 'Main', 36, 'Tortilla', 0, 0, 0),
-(40, 'Main', 37, 'Bagged Dry Bean', 9, 0, 0),
-(41, 'Annex', 28, 'Baking Goods', 3, 0, 0),
-(42, 'Annex', 1, 'Cereal/Oatmeal', 2, 0, 0),
-(43, 'Annex', 37, 'Bagged Dry Bean', 12, 0, 0),
-(44, 'Annex', 7, 'Canned Chicken', 1, 0, 0),
-(45, 'Annex', 33, 'Canned Meat', 2, 0, 0);
+INSERT INTO `dbinventory` (`id`, `location`, `item_category_id`, `current_quantity`, `allocated_quantity`) VALUES
+(1, 'Main', 1, 1, 20),
+(2, 'Main', 2, 3, 4),
+(3, 'Main', 3, 5, 23),
+(4, 'Main', 4, 26, 24),
+(5, 'Main', 5, 34, 35),
+(6, 'Main', 6, 33, 10),
+(7, 'Main', 7, 8, 30),
+(8, 'Main', 8, 5, 16),
+(9, 'Main', 9, 8, 32),
+(10, 'Main', 10, 28, 38),
+(11, 'Main', 11, 6, 39),
+(12, 'Main', 12, 27, 32),
+(13, 'Main', 13, 2, 27),
+(14, 'Main', 14, 17, 38),
+(15, 'Main', 15, 19, 15),
+(16, 'Main', 16, 28, 2),
+(17, 'Main', 17, 34, 1),
+(18, 'Main', 18, 36, 15),
+(19, 'Main', 19, 34, 24),
+(20, 'Main', 20, 29, 22),
+(21, 'Main', 21, 28, 22),
+(22, 'Main', 22, 17, 35),
+(23, 'Main', 23, 18, 37),
+(24, 'Main', 24, 32, 28),
+(25, 'Main', 25, 37, 23),
+(26, 'Main', 26, 23, 0),
+(27, 'Main', 27, 37, 26),
+(28, 'Main', 28, 29, 9),
+(29, 'Main', 29, 28, 26),
+(33, 'Main', 30, 6, 0),
+(34, 'Main', 31, 0, 0),
+(35, 'Main', 32, 0, 0),
+(36, 'Main', 33, 0, 0),
+(37, 'Main', 34, 0, 0),
+(38, 'Main', 35, 1, 0),
+(39, 'Main', 36, 2, 0),
+(40, 'Main', 37, 8, 0),
+(41, 'Annex', 28, 3, 0),
+(42, 'Annex', 1, 2, 0),
+(43, 'Annex', 37, 12, 0),
+(44, 'Annex', 7, 1, 0),
+(45, 'Annex', 33, 2, 0),
+(46, 'Annex', 3, 6, 0),
+(47, 'Annex', 34, 18, 0);
 
 -- --------------------------------------------------------
 
@@ -1916,33 +1915,33 @@ CREATE TABLE `dbinventoryhistory` (
   `inventory_id` int(11) NOT NULL,
   `change_amount` int(11) NOT NULL,
   `change_date` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  `changer_id` int(11) NOT NULL
+  `changer_id` int(11) NOT NULL,
+  `location` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `dbinventoryhistory`
 --
 
-INSERT INTO `dbinventoryhistory` (`id`, `inventory_id`, `change_amount`, `change_date`, `changer_id`) VALUES
-(65, 1, 6, '2026-11-13 05:00:00', 1),
-(69, 37, 4, '2026-11-22 05:00:00', 1),
-(70, 28, 3, '2026-11-22 05:00:00', 1),
-(71, 1, 2, '2026-11-22 05:00:00', 1),
-(72, 37, 5, '2026-11-23 05:00:00', 1),
-(73, 37, 7, '2026-11-23 05:00:00', 1),
-(75, 17, 1, '2026-11-30 00:43:36', 1),
-(76, 17, 1, '2026-11-30 00:43:47', 1),
-(77, 17, 1, '2026-11-30 00:44:33', 1),
-(78, 28, 1, '2026-11-30 00:47:38', 1),
-(79, 28, 1, '2026-11-30 00:47:57', 1),
-(80, 17, 1, '2026-11-30 00:49:41', 1),
-(81, 28, 10, '2026-11-30 00:56:12', 1),
-(82, 45, 2, '2026-11-30 01:36:33', 1),
-(83, 40, 1, '2026-11-30 01:53:41', 1),
-(84, 7, 4, '2026-11-30 02:14:11', 1),
-(85, 13, 1, '2026-11-30 02:16:33', 1),
-(86, 40, 1, '2026-11-30 02:17:07', 1),
-(87, 13, 1, '2026-11-30 02:37:57', 1);
+INSERT INTO `dbinventoryhistory` (`id`, `inventory_id`, `change_amount`, `change_date`, `changer_id`, `location`) VALUES
+(95, 3, 9, '2026-12-05 22:22:17', 1, 'Main'),
+(96, 7, 8, '2026-12-05 22:22:17', 1, 'Main'),
+(99, 34, 7, '2026-12-05 22:27:49', 1, 'Main'),
+(111, 1, 1, '2026-12-05 22:56:47', 1, 'Main'),
+(112, 2, 1, '2026-12-05 22:56:47', 1, 'Main'),
+(113, 3, -1, '2026-12-05 22:56:47', 1, 'Main'),
+(114, 4, 1, '2026-12-05 22:56:48', 1, 'Main'),
+(115, 5, -1, '2026-12-05 22:56:48', 1, 'Main'),
+(116, 6, -1, '2026-12-05 22:56:48', 1, 'Main'),
+(117, 7, 1, '2026-12-05 22:56:48', 1, 'Main'),
+(118, 8, 1, '2026-12-05 22:56:48', 1, 'Main'),
+(119, 9, -1, '2026-12-05 22:56:48', 1, 'Main'),
+(120, 15, 1, '2026-12-05 22:56:48', 1, 'Main'),
+(121, 16, 1, '2026-12-05 22:56:48', 1, 'Main'),
+(122, 38, 1, '2026-12-05 22:56:48', 1, 'Main'),
+(123, 39, 2, '2026-12-05 22:56:48', 1, 'Main'),
+(124, 40, 1, '2026-12-05 22:56:48', 1, 'Main'),
+(125, 45, 2, '2026-12-05 22:56:48', 1, 'Annex');
 
 -- --------------------------------------------------------
 
@@ -1953,6 +1952,8 @@ INSERT INTO `dbinventoryhistory` (`id`, `inventory_id`, `change_amount`, `change
 CREATE TABLE `dbitemcategory` (
   `id` int(11) NOT NULL,
   `name` varchar(50) NOT NULL,
+  `minimum_quantity` int(11) NOT NULL,
+  `average_weight` decimal(10,0) NOT NULL,
   `barcode` varchar(64) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -1960,44 +1961,44 @@ CREATE TABLE `dbitemcategory` (
 -- Dumping data for table `dbitemcategory`
 --
 
-INSERT INTO `dbitemcategory` (`id`, `name`, `barcode`) VALUES
-(1, 'Cereal/Oatmeal', NULL),
-(2, 'Cooking Oil', NULL),
-(3, 'Peanut Butter', NULL),
-(4, 'Jelly', NULL),
-(5, 'Dried Pasta', NULL),
-(6, 'Pasta Sauce', NULL),
-(7, 'Canned Chicken', '1234567'),
-(8, 'Canned Tuna', NULL),
-(9, 'Condiments', NULL),
-(10, 'Green Beans', NULL),
-(11, 'Corn', NULL),
-(12, 'Mixed Vegetables', NULL),
-(13, 'Baked Beans', '12345'),
-(14, 'Canned/Dried Beans', NULL),
-(15, 'Canned Fruit (Mixed)', NULL),
-(16, 'Canned Peaches', NULL),
-(17, 'Canned Pasta', '1234567890'),
-(18, 'Carrots', NULL),
-(19, 'Peas', NULL),
-(20, 'Ramen', NULL),
-(21, 'Milk', NULL),
-(22, 'Diced Tomatoes', NULL),
-(23, 'Rice', NULL),
-(24, 'Flour (Masa)', NULL),
-(25, 'Flour (White)', NULL),
-(26, 'Soup', NULL),
-(27, 'Juice', NULL),
-(28, 'Baking Goods', '123456'),
-(29, 'Macaroni & Cheese', NULL),
-(30, 'Meal Helpers', NULL),
-(31, 'Dark Beans', NULL),
-(32, 'Snacks/Cookies', NULL),
-(33, 'Canned Meat', '123456789'),
-(34, 'Vegetable', NULL),
-(35, 'Tomato Product', NULL),
-(36, 'Tortilla', NULL),
-(37, 'Bagged Dry Bean', '1234');
+INSERT INTO `dbitemcategory` (`id`, `name`, `minimum_quantity`, `average_weight`, `barcode`) VALUES
+(1, 'Cereal/Oatmeal', 0, 0, NULL),
+(2, 'Cooking Oil', 0, 0, NULL),
+(3, 'Peanut Butter', 0, 0, NULL),
+(4, 'Jelly', 0, 0, NULL),
+(5, 'Dried Pasta', 0, 0, NULL),
+(6, 'Pasta Sauce', 0, 0, NULL),
+(7, 'Canned Chicken', 0, 0, '1234567'),
+(8, 'Canned Tuna', 0, 0, NULL),
+(9, 'Condiments', 0, 0, NULL),
+(10, 'Green Beans', 0, 0, NULL),
+(11, 'Corn', 0, 0, NULL),
+(12, 'Mixed Vegetables', 0, 0, NULL),
+(13, 'Baked Beans', 0, 0, '12345'),
+(14, 'Canned/Dried Beans', 0, 0, NULL),
+(15, 'Canned Fruit (Mixed)', 0, 0, NULL),
+(16, 'Canned Peaches', 0, 0, NULL),
+(17, 'Canned Pasta', 0, 0, '1234567890'),
+(18, 'Carrots', 0, 0, NULL),
+(19, 'Peas', 0, 0, NULL),
+(20, 'Ramen', 0, 0, NULL),
+(21, 'Milk', 0, 0, NULL),
+(22, 'Diced Tomatoes', 0, 0, NULL),
+(23, 'Rice', 0, 0, NULL),
+(24, 'Flour (Masa)', 0, 0, NULL),
+(25, 'Flour (White)', 0, 0, NULL),
+(26, 'Soup', 0, 0, NULL),
+(27, 'Juice', 0, 0, NULL),
+(28, 'Baking Goods', 0, 0, '123456'),
+(29, 'Macaroni & Cheese', 0, 0, NULL),
+(30, 'Meal Helpers', 0, 0, NULL),
+(31, 'Dark Beans', 0, 0, NULL),
+(32, 'Snacks/Cookies', 0, 0, NULL),
+(33, 'Canned Meat', 0, 0, '123456789'),
+(34, 'Vegetable', 0, 0, NULL),
+(35, 'Tomato Product', 0, 0, NULL),
+(36, 'Tortilla', 0, 0, NULL),
+(37, 'Bagged Dry Bean', 8, 1, '1234');
 
 -- --------------------------------------------------------
 
@@ -4245,18 +4246,6 @@ INSERT INTO `dbnotifications` (`id`, `recipient_id`, `message`, `created_at`, `i
 (58, 'ccda_admin', 'Low stock: Baked Beans has 2 boxes left (minimum 10)', '2026-11-13 21:05:19', 0, 'low_stock', 13),
 (59, 'aconsuegra', 'Low stock: Baked Beans has 2 boxes left (minimum 10)', '2026-11-13 21:05:19', 0, 'low_stock', 13),
 (60, 'jazmyne.bartlett@ccda.net', 'Low stock: Baked Beans has 2 boxes left (minimum 10)', '2026-11-13 21:05:19', 0, 'low_stock', 13),
-(83, 'vmsroot', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 1, 'low_stock', 37),
-(84, 'admin', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 0, 'low_stock', 37),
-(85, 'vmsroot2', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 0, 'low_stock', 37),
-(86, 'ccda_admin', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 0, 'low_stock', 37),
-(87, 'aconsuegra', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 0, 'low_stock', 37),
-(88, 'jazmyne.bartlett@ccda.net', 'Low stock: Vegetable has -3 boxes left (minimum 0)', '2026-11-23 08:02:05', 0, 'low_stock', 37),
-(90, 'vmsroot', 'Low stock: Canned Chicken has 7 boxes left (minimum 10)', '2026-11-30 02:14:11', 1, 'low_stock', 7),
-(91, 'admin', 'Low stock: Canned Chicken has 7 boxes left (minimum 10)', '2026-11-30 02:14:11', 0, 'low_stock', 7),
-(92, 'vmsroot2', 'Low stock: Canned Chicken has 7 boxes left (minimum 10)', '2026-11-30 02:14:11', 0, 'low_stock', 7),
-(93, 'ccda_admin', 'Low stock: Canned Chicken has 7 boxes left (minimum 10)', '2026-11-30 02:14:11', 0, 'low_stock', 7),
-(94, 'aconsuegra', 'Low stock: Canned Chicken has 7 boxes left (minimum 10)', '2026-11-30 02:14:11', 0, 'low_stock', 7),
-(95, 'jazmyne.bartlett@ccda.net', 'Low stock: Canned Chicken has 7 boxes left (minimum 10)', '2026-11-30 02:14:11', 0, 'low_stock', 7),
 (97, 'vmsroot', 'Low stock: Baked Beans has 3 boxes left (minimum 10)', '2026-11-30 02:16:33', 1, 'low_stock', 13),
 (98, 'admin', 'Low stock: Baked Beans has 3 boxes left (minimum 10)', '2026-11-30 02:16:33', 0, 'low_stock', 13),
 (99, 'vmsroot2', 'Low stock: Baked Beans has 3 boxes left (minimum 10)', '2026-11-30 02:16:33', 0, 'low_stock', 13),
@@ -4435,7 +4424,7 @@ INSERT INTO `dbpersons` (`personId`, `id`, `first_name`, `last_name`, `email`, `
 (11, 'aconsuegra', 'Allison', 'Consuegra', 'allisonconsuegra0@gmail.com', 'Superadmin', 'Active', '$2y$10$3tWO/ffX7TlUX.qnzAW8vO4rq0ALGXOdsDnbNVq54bByQ.pS1ZIQm', 0),
 (12, 'dev', 'eron', 'hardin', 'eronhardin2002@gmail.com', 'admin', 'Deleted', '$2y$10$Jkl5e1MIk3bnfBEFXfxEC.w0.qBYH7AKzYlyLghvsnLmv9moMSMeq', 0),
 (13, 'jazmyne.bartlett@ccda.net', 'Jazmyne', 'Bartlett', 'Jazmyne.bartlett@ccda.net', 'Admin', 'Active', '$2y$10$udcW6zeb/C1MRGNGRXiy/.Ia4noOL0ZvHL33TiuJ2ociuaSVPrLzC', 0),
-(14, '4dev', 'dev', 'tester', 'test_dev@gmail.com', 'Team Member', 'Active', '$2y$10$GweWg2.bpilpTQ5wqQHNJuAzP9WQxFYgLEINx6W6GWlfTfBPiu0iy', 0),
+(14, '4dev', 'dev', 'tester', 'test_dev@gmail.com', 'team_member', 'Active', '$2y$10$Khp2Oar9uuupKzXeGI7.IOU9fSU/1BYrp52BqWvs75TS6n7lwfKmi', 0),
 (15, 'test4', 'testttt', 'testttt', 'testfoodsched@gmail.com', 'food_scheduler', 'Active', '$2y$10$N6Wzxf3L3PQLKk9GWAhvQ..svHOV7tOC.jKtF2utw2O4Eb1k3IRpW', 0);
 
 -- --------------------------------------------------------
@@ -4863,18 +4852,8 @@ CREATE TABLE `dbunsorted` (
   `id` int(11) NOT NULL,
   `weight` decimal(10,2) NOT NULL,
   `crate_type` varchar(30) NOT NULL,
-  `state` varchar(30) NOT NULL,
-  `sorted_by` varchar(255) DEFAULT NULL,
-  `sorted_at` datetime DEFAULT NULL
+  `state` varchar(30) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `dbunsorted`
---
-
-INSERT INTO `dbunsorted` (`id`, `weight`, `crate_type`, `state`, `sorted_by`, `sorted_at`) VALUES
-(10, 12.64, 'Gaylord (M)', 'sorted', 'vmsroot', '2026-12-02 00:55:52'),
-(11, 65.32, 'X-Large', 'received', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -4887,54 +4866,6 @@ CREATE TABLE `dbunsortedcategories` (
   `unsorted_id` int(11) NOT NULL,
   `item_category_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `dbunsortedcategories`
---
-
-INSERT INTO `dbunsortedcategories` (`id`, `unsorted_id`, `item_category_id`) VALUES
-(60, 10, 15),
-(61, 10, 16),
-(62, 10, 29),
-(63, 10, 21),
-(64, 10, 6),
-(65, 11, 37),
-(66, 11, 13),
-(67, 11, 28),
-(68, 11, 7),
-(69, 11, 15),
-(70, 11, 33),
-(71, 11, 17),
-(72, 11, 16),
-(73, 11, 8),
-(74, 11, 14),
-(75, 11, 18),
-(76, 11, 1),
-(77, 11, 9),
-(78, 11, 2),
-(79, 11, 11),
-(80, 11, 31),
-(81, 11, 22),
-(82, 11, 5),
-(83, 11, 24),
-(84, 11, 25),
-(85, 11, 10),
-(86, 11, 4),
-(87, 11, 27),
-(88, 11, 29),
-(89, 11, 30),
-(90, 11, 21),
-(91, 11, 12),
-(92, 11, 6),
-(93, 11, 3),
-(94, 11, 19),
-(95, 11, 20),
-(96, 11, 23),
-(97, 11, 32),
-(98, 11, 26),
-(99, 11, 35),
-(100, 11, 36),
-(101, 11, 34);
 
 -- --------------------------------------------------------
 
@@ -4949,14 +4880,6 @@ CREATE TABLE `dbunsortedhistory` (
   `change_date` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `changer_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `dbunsortedhistory`
---
-
-INSERT INTO `dbunsortedhistory` (`id`, `unsorted_id`, `change_amount`, `change_date`, `changer_id`) VALUES
-(9, 10, 12, '2026-12-02 05:38:10', 0),
-(10, 11, 65, '2026-12-02 05:53:58', 0);
 
 -- --------------------------------------------------------
 
@@ -5376,7 +5299,7 @@ ALTER TABLE `dbfoodorderitem`
 -- AUTO_INCREMENT for table `dbinventory`
 --
 ALTER TABLE `dbinventory`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=46;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=49;
 
 --
 -- AUTO_INCREMENT for table `dbinventoryevent`
@@ -5388,7 +5311,7 @@ ALTER TABLE `dbinventoryevent`
 -- AUTO_INCREMENT for table `dbinventoryhistory`
 --
 ALTER TABLE `dbinventoryhistory`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=88;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=126;
 
 --
 -- AUTO_INCREMENT for table `dbitemcategory`
@@ -5412,7 +5335,7 @@ ALTER TABLE `dbmessages`
 -- AUTO_INCREMENT for table `dbnotifications`
 --
 ALTER TABLE `dbnotifications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=110;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=166;
 
 --
 -- AUTO_INCREMENT for table `dbpalletcounts`
@@ -5478,19 +5401,19 @@ ALTER TABLE `dbsuggestions`
 -- AUTO_INCREMENT for table `dbunsorted`
 --
 ALTER TABLE `dbunsorted`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `dbunsortedcategories`
 --
 ALTER TABLE `dbunsortedcategories`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=102;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=60;
 
 --
 -- AUTO_INCREMENT for table `dbunsortedhistory`
 --
 ALTER TABLE `dbunsortedhistory`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `discussion_replies`
@@ -5526,6 +5449,26 @@ ALTER TABLE `dbfoodorderitem`
 ALTER TABLE `dbunsortedcategories`
   ADD CONSTRAINT `item_category_id_fk` FOREIGN KEY (`item_category_id`) REFERENCES `dbitemcategory` (`id`),
   ADD CONSTRAINT `unsorted_id_fk` FOREIGN KEY (`unsorted_id`) REFERENCES `dbunsorted` (`id`);
+
+DELIMITER $$
+--
+-- Events
+--
+CREATE DEFINER=`root`@`localhost` EVENT `delete_rejected_order` ON SCHEDULE EVERY 1 DAY STARTS '2026-11-30 00:04:12' ON COMPLETION NOT PRESERVE ENABLE DO BEGIN
+    DELETE FROM dbfoodorderitem
+    WHERE order_id IN (
+        SELECT id
+        FROM dbfoodorder
+        WHERE order_status = 'rejected'
+        AND approval_date <= NOW() - INTERVAL 30 DAY
+    );
+
+    DELETE FROM dbfoodorder
+    WHERE order_status = 'rejected'
+    AND approval_date <= NOW() - INTERVAL 30 DAY;
+END$$
+
+DELIMITER ;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

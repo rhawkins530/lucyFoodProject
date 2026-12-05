@@ -1,23 +1,19 @@
 <?php
-/**
- * Encapsulated version of a dbs inventoryEvent.
- */
+
 class ItemCategory {
     private $id;
     private $name;
-    // private $bananaBox;
-    // private $itemsPerBox;
-    // private $status;
-    // private $shopOnly;
+    private $minimum;
+    private $avg_weight;
+    private $barcode;
 
 
-    function __construct($id, $name) {
+    function __construct($id, $name, $minimum, $avg_weight, $barcode) {
         $this->id = $id;
         $this->name = $name;
-        // $this->bananaBox = $bananaBox;
-        // $this->status = $status;
-        // $this->itemsPerBox = $itemsPerBox;
-        // $this->shopOnly = $shopOnly;
+        $this->minimum = $minimum;
+        $this->avg_weight = $avg_weight;
+        $this->barcode = $barcode;
     }
 
     function getId() {
@@ -28,19 +24,15 @@ class ItemCategory {
         return $this->name;
     }
 
-    // function getBananaBox() {
-    //     return $this->bananaBox;
-    // }
-
-    // function getItemsPerBox() {
-    //     return $this->itemsPerBox;
-    // }
-    // function getStatus() {
-    //     return $this->status;
-    // }
-
-    // function getShopOnly() {
-    //     return $this->shopOnly;
-    // }
-
+    function getMinimum() {
+        return $this->minimum;
+    }
+    
+    function getAverageWeight() {
+        return $this->avg_weight;
+    }
+    
+    function getBarcode() {
+        return $this->barcode;
+    }
 }
