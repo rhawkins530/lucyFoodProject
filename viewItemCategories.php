@@ -274,7 +274,7 @@
                                     <tr>
                                         <th>Name</th>
                                         <th>Minimum Boxes</th>
-                                        <th>Allocated Boxes</th>
+                                        <th>Average Weight</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>

@@ -404,7 +404,7 @@
             <?php endif; ?>
             <!-- Update Inventory -->
             <div class="report-section">
-                <h2>Category: <?php echo(getCategoryNameById($item->getId()))?></h2>              
+                <h2>Category: <?php echo(getCategoryName($item->getId()))?></h2>              
                 <form name="invForm" onsubmit="return validateFormDate()" method="POST" action="viewModifyItemCategory.php?id=<?php echo $item->getId();?>">
                     <div class="updateInv-row">
                             <table class="modify-table">
