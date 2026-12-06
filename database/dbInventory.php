@@ -91,7 +91,7 @@ function getItem($id) {
     $query = "SELECT * FROM dbinventory WHERE id = $id";
     $result = mysqli_query($con, $query);
     $row  = mysqli_fetch_assoc($result);
-    $inventoryItem = new InventoryItem($row['id'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
+    $inventoryItem = new InventoryItem($row['id'], $row['location'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
     mysqli_close($con);
     return $inventoryItem;
 }
@@ -108,7 +108,7 @@ function getItemByName($name) {
         return false;
     }
     $row  = mysqli_fetch_assoc($result);
-    $inventoryItem = new InventoryItem($row['id'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
+    $inventoryItem = new InventoryItem($row['id'], $row['location'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
     mysqli_close($con);
     return $inventoryItem;
 }
@@ -358,7 +358,7 @@ function getAllInventoryItemsSorted($sqlOrder, $sqlDirection = 'ASC') {
     $result = mysqli_query($con, $query);
     $inventoryItems = array();
     while ($row = mysqli_fetch_assoc($result)) {
-        $inventoryItem = new InventoryItem($row['id'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
+        $inventoryItem = new InventoryItem($row['id'], $row['location'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
         $inventoryItems[] = $inventoryItem;
     }
     mysqli_close($con);
@@ -375,7 +375,7 @@ function getInventoryItemsUnderMinimum() {
     $result = mysqli_query($con, $query);
     $inventoryItems = array();
     while ($row = mysqli_fetch_assoc($result)) {
-        $inventoryItem = new InventoryItem($row['id'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
+        $inventoryItem = new InventoryItem($row['id'], $row['location'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
         $inventoryItems[] = $inventoryItem;
     }
     mysqli_close($con);
