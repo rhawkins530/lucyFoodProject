@@ -1,157 +1,260 @@
-### Student Names
-Meredith Alty,
-Aiden Thompson,
-Robert Burton,
-Allison Consuegra,
-Eron Hardin,
-Ayoub Oulmi
+# St. Lucy Food Project
 
-# Catholic Charities Diocese of Arlington Food Pantry Management Web Application 
+A PHP and MySQL application for the St. Lucy Food Pantry, which supports the Catholic Charities Diocese of Arlington (CCDA). It tracks food inventory, item categories, barcodes, food orders, reports, and pantry staff accounts.
 
-## Purpose
-This project is the result of a semester's worth of collaboration among UMW students. The goal of the project was to create a web application that better suits the needs of CCDA Food Pantry, specifically as a system to manage their inventory. The system allows admins and inventory counters to view, update and modify inventory logs. For the CCDA staff the system allows them to keep track of changes of item category counts over time.
+## Project Team
 
-## Authors
-The ODHS Medicine Tracker is based on an old open source project named "Homebase". [Homebase](https://a.link.will.go.here/) was originally developed for the Ronald McDonald Houses in Maine and Rhode Island by Oliver Radwan, Maxwell Palmer, Nolan McNair, Taylor Talmage, and Allen Tucker.
-
-Modifications to the original Homebase code were made by the Fall 2022 semester's group of students. That team consisted of Jeremy Buechler, Rebecca Daniel, Luke Gentry, Christopher Herriott, Ryan Persinger, and Jennifer Wells.
-
-A major overhaul to the existing system took place during the Spring 2023 semester, throwing out and restructuring many of the existing database tables. Very little original Homebase code remains. This team consisted of Lauren Knight, Zack Burnley, Matt Nguyen, Rishi Shankar, Alip Yalikun, and Tamra Arant. Every page and feature of the app was changed by this team.
-
-The Gwyneth's Gifts VMS code was modified in the Fall of 2023, revamping the code into the present ODHS Medicine Tracker code. Many of the existing database tables were reused, and many other tables were added. Some portions of the software's functionality were reused from the Gwyneth's Gifts VMS code. Other functions were created to fill the needs of the ODHS Medicine Tracker. The team that made these modifications and changes consisted of Garrett Moore, Artis Hart, Riley Tugeau, Julia Barnes, Ryan Warren, and Collin Rugless.
-
-The ODHS Medicine Tracker code was modified in the Fall of 2024, changing the code to the present Step VA Volunteer Management System code. Many existing database tables were reused or renamed, and some others were added. Some files and portions of the software's functionality were reused from ODHS Medicine Tracker, while other functions were created to fill the needs of Step VA Volunteer Management. The team which made changes and new addtions consisted of Ava Donley, Thomas Held, Madison McCarty, Noah Stafford, Jayden Wynes, Gary Young, and Imaad Qureshi.
-
-In Spring 2025, the Step VA Volunteer Management code was adapted to develop the Fredericksburg SCPA Volunteer Management Web Application. Numerous existing database tables were retained with modifications or renamed, while new tables were introduced as needed. Certain files and functionalities from the original system were integrated, while additional features were designed specifically for the Fredericksburg SCPA Volunteer Management system. The team responsible for these updates and enhancements included Yalda Alemy, Luke Blair, Madison Van Buren, Sean Foley, Luke Gibson, Aiden Meyer, and Israel Ortiz.
-
-During the spring of 2026, the Whiskey Valor Event Management System served as the foundation for the new Catholic Charities Diocese of Arlington (CCDA) Food Pantry Inventory Management Web Application. The transition involved repurposing and renaming several original database tables while introducing new ones to meet specific inventory management requirements. While the development team integrated various core files and functions from the initial system, they also built custom features tailored specifically to the needs of the CCDA food pantry. The team who contributed to this consisted of Meredith Alty, Aiden Thompson, Robert Burton, Allison Consuegra, Eron Hardin, and Ayoub Oulmi.
-
-## User Types
-There are two types of users (also referred to as 'roles') within the food pantry.
-* Admins
-* Inventory Counters
-
-Admins can create, edit and view all inventory logs and users (active, inactive and deleted). They can also manage the consumption rates, food categories, and view generated/calculated analytical data on the changes of inventory over time. Admins can create a shopping list for multiple family sizes.
-
-Inventory Counters can create, edit and view inventory logs. They can also view generated/calculated analytical data on the changes of inventory over time. Inventory Counters can create a shopping list for multiple family sizes.
-
-There is also a root admin account with username 'vmsroot'. The default password for this account is 'vmsroot'. This account has hardcoded Admin privileges. It is crucial that this account be given a strong password and that the password be easily remembered, as it cannot easily be reset. This account should be used for system administration purposes only.
+- Aiden D'Antuono
+- Lucia Donley
+- Rachael Hawkins
+- Addai Tavara-Alonso
 
 ## Features
-Below is a list of features that were implemented within the system
-* User registration (via admin account) and log in
-* Admin Dashboard
-* Inventory Management Dashboard
-* User Management
-  * Change own/non-admin user's password
-  * Modify profile
-  * Reset password
-  * User Search
-  * Deactivate, Delete, Reactivate Users
-* Manage Item Categories
-  * Add Item Categories
-  * Delete, Deactivate, Reactivate Item Categories
-  * View Item Categories
-  * Modify Item Categories
-* Consumption Rates
-* Shopping List
-  * Create shopping list basket
-  * Export shopping list
-* Inventory Management
-  * Update the inventory log
-  * View all inventory logs
-  * View at-risk items for all inventory logs
-  * Manage Pallets
-    * Add Pallets
-    * Delete, Deactivate, Reactivate Pallets
-    * View Pallets
-    * Modify Pallets
-* Reports (print-friendly)
-  * Inventory log
-  * Trends
-  * Graphs
-  * Monthly summaries
-* Notification system, with notifications generated when
-  * 'Forgot password' email
 
-## Design Documentation
-Several types of diagrams describing the design of the CCDA Food Pantry Inventory Management Software, including sequence diagrams and use case diagrams, are available. Please contact Dr. Polack for access.
+- Add and view inventory entries
+- Track sorted and unsorted inventory
+- View inventory history
+- Scan and manage item barcodes
+- Add, edit, and delete item categories
+- Create individual and recurring food orders
+- View and manage existing food orders
+- Fill and download fillable St. Lucy food-order PDF forms
+- Generate reports
+- Export and view report PDFs
+- Audit, add, and edit pantry users and permissions
+- Profile editing and password changes
+- Event calendar and sign-up
+- Light and dark interface themes
 
-## "localhost" Installation
-Below are the steps required to run the project on your local machine for development and/or testing purposes.
-1. [Download and install XAMPP](https://www.apachefriends.org/download.html)
-2. Open a terminal/command prompt and change directory to your XAMPP install's htdocs folder
-  * For Mac, the htdocs path is `/Applications/XAMPP/xamppfiles/htdocs`
-  * For Ubuntu, the htdocs path is `/opt/lampp/htdocs/`
-  * For Windows, the htdocs path is `C:\xampp\htdocs`
-3. Clone the Food Pantry repo by running the following command: 'https://github.com/r-brt/FoodPantry.git'
-4. Start the XAMPP MySQL server and Apache server
-5. Open the PHPMyAdmin console by navigating to [http://localhost/phpmyadmin/](http://localhost/phpmyadmin/)
-6. Create a new database named `foodpantrydb`. With the database created, navigate to it by clicking on it in the lefthand pane
-7. Import the `foodpantrydb.sql` file located in `FoodPantry/sql` into this new database
-8. Create a new user by navigating to `Privileges -> New -> Add user account`
-9. Enter the following credentials for the new user:
-  * Name: `foodpantrydb`
-  * Hostname: `localhost`
-  * Password: `foodpantrydb`
-  * Leave everything else untouched
-10. Navigate to [http://localhost/foodpantry/](http://localhost/foodpantry/) 
-11. Log into the root user account using the username `vmsroot` with password `vmsroot`
+## User Roles
 
-Installation is now complete.
+The application uses the following role levels:
 
-## Reset root user credentials
-In the event of being locked out of the root user, the following steps will allow resetting the root user's login credentials:
-1. Using the PHPMyAdmin console, delete the `vmsroot` user row from the `dbPersons` table
-2. Clear the SiteGround dynamic cache [using the steps outlined below](#clearing-the-siteground-cache)
-3. Navigate to `foodpantry/insertAdmin.php`. You should see a message that says `ROOT USER CREATION SUCCESS`
-4. You may now log in with the username and password `vmsroot`
+| Role | Access level | Summary |
+|---|---:|---|
+| Team Member | 1 | Standard inventory and workflow access |
+| Food Scheduler | 2 | Additional scheduling and order access |
+| Admin | 3 | Full administrative access |
 
-## Platform
-Dr. Polack chose SiteGrounds as the platform on which to host the project. Below are some guides on how to manage the live project.
+The `vmsroot` account is hardcoded to receive Admin level 3 permissions in the application. The root account should only be used for system administration, and its default password should be changed immediately after installation.
 
-### SiteGround Dashboard
-Access to the SiteGround Dashboard requires a SiteGround account with access. Access is managed by Dr. Polack.
+## Technology
 
-### Localhost to Siteground
-Follow these steps to transfter your localhost version of the CCDA Food Pantry code to Siteground. For a video tutorial on how to complete these steps, contact Dr. Polack.
-1. Create an FTP Account on Siteground, giving you the necessary FTP credentials. (Hostname, Username, Password, Port)
-2. Use FTP File Transfer Software (Filezilla, etc.) to transfer the files from your localhost folders to your siteground folders using the FTP credentials from step 1.
-3. Create the following database-related credentials on Siteground under the MySQL tab:
-  - Database - Create the database for the siteground version under the Databases tab in the MySQL Manager by selecting the 'Create Database' button. Database name is auto-generated and can be changed if you like.
-  - User - Create a user for the database by either selecting the 'Create User' button under the Users tab, or by selecting the 'Add New User' button from the newly created database under the Databases tab. User name is auto-generated and can be changed  if you like.
-  - Password - Created when user is created. Password is auto generated and can be changed if you like.
-4. Access the newly created database by navigating to the PHPMyAdmin tab and selecting the 'Access PHPMyAdmin' button. This will redirect you to the PHPMyAdmin page for the database you just created. Navigate to the new database by selecting it from the database list on the left side of the page.
-5. Select the 'Import' option from the database options at the top of the page. Select the 'Choose File' button and import the "vms.sql" file from your software files.
-  - Ensure that you're keeping your .sql file up to date in order to reduce errors in your Siteground code. Keep in mind that Siteground is case-sensitive, and your database names in the Siteground files must be identical to the database names in the database.
-6. Navigate to the 'dbInfo.php' page in your Siteground files. Inside the connect() function, you will see a series of PHP variables. ($host, $database, $user, $pass) Change the server name in the 'if' statement to the name of your server, and change the $database, $user, and $pass variables to the database name, user name, and password that you created in step 3. 
+Much of the original application framework, page structure, and supporting code came from the previous codebase. Some technologies and files retained from that codebase may no longer be used by the current website or may exist only in pages and scripts that are not directly accessible from the current interface.
 
-### Clearing the SiteGround cache
-#### Chrome
-1. Open Chrome and click on the three-dot menu icon in the top-right corner.
-2. Navigate to **More Tools** > **Clear Browsing Data**.
-3. In the pop-up window:
-   - Select the **Time Range** (e.g., "Last 24 hours" or "All time").
-   - Check the box for **Cached images and files**.
-4. Click **Clear Data**.
+- PHP
+- MySQL/MariaDB
+- HTML, CSS, JavaScript
+- jQuery
+- Tailwind CSS
+- Chart.js
+- PHPMailer
+- PhpSpreadsheet
+- PhpPdf
+- PHPUnit
+- Playwright
 
-#### Safari
-1. Open Safari and click on **Safari** in the menu bar at the top of the screen.
-2. Select **Preferences** > **Privacy**.
-3. Click the **Manage Website Data** button.
-4. In the pop-up window, click **Remove All**, then confirm by selecting **Remove Now**.
+## Local Setup
 
-Clearing your cache will help ensure that you're seeing the latest updates to the application. If you continue experiencing issues, consider reaching out for further support.
+### Requirements
 
-## External Libraries and APIs
-The only outside library utilized by the CCDA Food Pantry is the jQuery library. The version of jQuery used by the system is stored locally within the repo, within the lib folder. jQuery was used to implement form validation and the hiding/showing of certain page elements. Additionally, the Font Awesome library was used for some of the icon pictures. This library is linked in the headers of some files "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css".
+- XAMPP or another Apache, PHP, and MySQL/MariaDB environment
+- PHP 8.4 or newer
+- Composer
+- Node.js and npm (only needed to run the Playwright tests)
 
-## Potential Improvements
-Below is a list of improvements that could be made to the system in subsequent semesters.
-* Increase password security
+### 1. Install the project
+
+Clone the repository into XAMPP's `htdocs` directory:
+
+```powershell
+cd C:\xampp\htdocs
+git clone https://github.com/rhawkins530/lucyFoodProject.git
+cd lucyFoodProject
+```
+
+The project must be served through Apache from `htdocs`. It is not intended to be opened through the `file://` protocol.
+
+### 2. Install PHP dependencies
+
+```powershell
+composer install
+```
+
+Node.js and npm are only needed for browser-based tests; install those dependencies as described in [Testing](#testing).
+
+### 3. Create the database
+
+1. Start Apache and MySQL/MariaDB in XAMPP.
+2. Open `http://localhost/phpmyadmin/`.
+3. Create a database named `stlucydb`.
+4. Import `sql/stlucydb.sql` into the new database.
+
+### 4. Configure the database connection
+
+Update [`database/dbinfo.php`](database/dbinfo.php) for the local environment. The default local values in the project are:
+
+```php
+$host = "localhost";
+$database = "stlucydb";
+$user = "stlucydb";
+$pass = "stlucydb";
+```
+
+Create a matching MySQL/MariaDB user in phpMyAdmin or update these values to credentials that already exist locally.
+
+Make sure the PHP `mysqli` extension and the PHP extensions required by Composer packages are enabled.
+
+Do not commit real production credentials. Production host and database credentials belong in the deployment configuration only.
+
+### 5. Start the application
+
+Start Apache and open:
+
+```text
+http://localhost/lucyFoodProject/
+```
+
+If the database dump includes the root account, its default login is:
+
+```text
+Username: vmsroot
+Password: vmsroot
+```
+
+Change the default password before using the system with real data.
+
+If the root account is missing, delete any stale root row if necessary and open:
+
+```text
+http://localhost/lucyFoodProject/insertAdmin.php
+```
+
+A successful visit displays `ROOT USER CREATION SUCCESS`.
+
+## SiteGround Setup
+
+The application can be hosted on SiteGround with Apache, PHP, and MySQL. The steps below assume that the SiteGround site has SSH access enabled if Composer will be run on the server.
+
+### 1. Set the PHP version
+
+In the SiteGround Site Tools, select the site's PHP version under **Devs** > **PHP Manager** and use PHP 8.4 or newer. `phppdf/phppdf` and the development dependencies require PHP versions at or above their listed minimums. Ensure the `mysqli` extension and all Composer-required PHP extensions are enabled.
+
+### 2. Upload the application
+
+Upload the repository contents to the SiteGround document root, normally `public_html/`, using Git, SSH/SFTP, or SiteGround's File Manager.
+
+Keep the project in the document root so its PHP entry pages are available directly under the domain. Do not upload only the README or a local database export.
+
+If Composer is available through SSH, install production dependencies from the project directory:
+
+```bash
+composer install --no-dev
+```
+
+Because Composer dependencies are currently part of the checked-out project as well, you may also upload the existing `vendor/` directory. Do not expose `.git/`, test configuration, or local test credentials as a public document.
+
+### 3. Create the SiteGround database
+
+1. Open **Site Tools** > **Site** > **MySQL**.
+2. Create a database for the application.
+3. Create a MySQL user.
+4. Add the user to the database and grant it the required privileges.
+5. Open phpMyAdmin from Site Tools and import [`sql/stlucydb.sql`](sql/stlucydb.sql) into the new database.
+
+### 4. Configure the database connection
+
+Update [`database/dbinfo.php`](database/dbinfo.php) with the SiteGround database host, database name, database user, and database password.
+
+The repository currently includes a local-connection branch and a deployment-specific `SERVER_NAME` branch. The host-name comparison and credentials are installation-specific. Replace or remove the old deployment branch and configure credentials for the current SiteGround environment.
+
+For a secure deployment, avoid storing production database credentials in source-controlled PHP files. Keep them in a private server-side configuration outside the public document root. The current connection code does not read environment variables by default, so environment-based configuration requires updating the connection code to use those values. If existing production credentials are already committed or shared, rotate them before deployment.
+
+The application uses `mysqli` and assumes the database host is reachable from PHP on the SiteGround server.
+
+### 5. Update deployment-specific URLs
+
+Before testing, search the deployed source for old `*.sg-host.com` URLs and replace only the URL settings that apply to the active site. Relevant areas include password-reset links and email scripts. Do not copy old domains or credentials from one deployment into a new one.
+
+For email features, configure the SMTP or application credentials used by the active deployment rather than committing passwords or API keys. Scheduled-email scripts may require a matching cron task in SiteGround.
+
+### 6. Test the deployment
+
+Open the site's domain and verify that:
+
+- The login page loads.
+- The database connection succeeds.
+- An active account can log in.
+- Inventory and food-order pages load.
+- PDF, spreadsheet, and email features use valid server-side dependencies and credentials.
+
+The `vmsroot` account must be changed or removed before the site handles real data. You can regenerate it through [`insertAdmin.php`](insertAdmin.php) only when no usable root account exists, then remove or restrict access to that script as appropriate.
+
+## Testing
+
+PHPUnit tests require the local MySQL database and valid database credentials.
+
+```powershell
+vendor\bin\phpunit
+```
+
+Run the Playwright tests with:
+
+```powershell
+npm install
+npx playwright install chromium
+npm run test:e2e
+```
+
+The unauthenticated Playwright tests run without credentials. Authenticated tests require an existing account:
+
+```powershell
+$env:PLAYWRIGHT_USERNAME="vmsroot"
+$env:PLAYWRIGHT_PASSWORD="vmsroot"
+$env:PLAYWRIGHT_BASE_URL="http://localhost/lucyFoodProject/"
+npm run test:e2e
+```
+
+On PowerShell, remove the temporary environment variables after testing:
+
+```powershell
+Remove-Item Env:PLAYWRIGHT_USERNAME
+Remove-Item Env:PLAYWRIGHT_PASSWORD
+Remove-Item Env:PLAYWRIGHT_BASE_URL
+```
+
+## Project Structure
+
+- `database/` - MySQL access functions
+- `domain/` - PHP data models
+- `include/` - shared input, output, and time helpers
+- `email/` - email scripts and PHPMailer
+- `sql/` - database export and database documentation
+- `tests/` - PHPUnit and Playwright tests
+- `css/`, `js/`, `lib/` - frontend assets and libraries
+- `images/`, `fonts/` - static application assets
+
+## Database Maintenance
+
+After changing the database schema or seed data, export the database from phpMyAdmin and replace [`sql/stlucydb.sql`](sql/stlucydb.sql). Old database exports are retained in `sql/Old Versions/` for reference and should not be modified as the active schema.
+
+## External Libraries
+
+This list includes libraries used by the current application and libraries retained from previous codebases. Some retained libraries may no longer be reachable from the current website or may only appear in inactive, legacy, or commented-out code.
+
+- jQuery
+- Font Awesome
+- Tailwind CSS
+- Chart.js
+- jsPDF and jsPDF AutoTable
+- SheetJS (XLSX)
+- Bootstrap (retained in the repository; may be unused by the current website)
+- PHPMailer
+- PhpSpreadsheet
+- PhpPdf
+
+The repository also uses PHPUnit and Playwright for development testing; these are test tools rather than website runtime libraries.
 
 ## License
-The project remains under the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl.txt).
 
-## Acknowledgements
-Thank you to Dr. Polack and Catholic Charities Diocese of Arlington for the opportunity to work on this project.
+This project is licensed under the GNU General Public License v3.0. See [`LICENSE.txt`](LICENSE.txt).
