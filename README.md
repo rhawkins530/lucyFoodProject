@@ -23,7 +23,6 @@ A PHP and MySQL application for the St. Lucy Food Pantry, which supports the Cat
 - Export and view report PDFs
 - Audit, add, and edit pantry users and permissions
 - Profile editing and password changes
-- Event calendar and sign-up
 - Light and dark interface themes
 
 ## User Roles
