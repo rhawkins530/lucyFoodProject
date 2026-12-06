@@ -330,7 +330,7 @@ function getAllInventoryItems() {
     $result = mysqli_query($con, $query);
     $inventoryItems = array();
     while ($row = mysqli_fetch_assoc($result)) {
-        $inventoryItem = new InventoryItem($row['id'], $row['location'], $row['location'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
+        $inventoryItem = new InventoryItem($row['id'], $row['location'], $row['item_category_id'], $row['category_name'], $row['current_quantity'], $row['minimum_quantity'], $row['allocated_quantity']);
         $inventoryItems[] = $inventoryItem;
     }
     mysqli_close($con);

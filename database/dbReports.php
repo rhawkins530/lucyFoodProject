@@ -184,7 +184,7 @@ function drawDynamicTable(
     return $table->draw($stream);
 }
 
-function generateReportPDF($reportType, $reportName, $reportData) {
+function generateReportPDF($reportType, $reportName, $reportData, $reportId) {
 
     $rowsPerPage = 35;
 
@@ -304,7 +304,7 @@ function generateReportPDF($reportType, $reportName, $reportData) {
     $document = $document->build();
 
     // Save the PDF.
-    $path = 'pdfs/'.$reportName.'.pdf';
+    $path = 'pdfs/'.$reportId.'-'.$reportName.'.pdf';
 
     $savePath = __DIR__.'/../'.$path;
     $savePath = realpath($savePath) ?: $savePath;
